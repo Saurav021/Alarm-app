@@ -28,10 +28,11 @@
     --radius-md:1rem;
     --radius-sm:0.6rem;
     --shadow-soft:0 20px 60px -20px rgba(0,0,0,0.6);
+    --nav-h:3.6rem;
   }
 
   *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
+  html, body{height:100%;}
   body{
     margin:0;
     background:
@@ -41,8 +42,9 @@
     color:var(--text);
     font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
     -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-    min-height:100vh;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
   }
 
   a{color:inherit;}
@@ -52,15 +54,16 @@
     width:100%;
     max-width:72rem;
     margin:0 auto;
-    padding-inline:clamp(1.1rem,4vw,2.5rem);
+    padding-inline:clamp(1rem,4vw,2.5rem);
   }
 
   /* ---------- NAV ---------- */
   .nav{
-    position:sticky;
-    top:0;
+    flex:0 0 auto;
+    height:var(--nav-h);
+    display:flex;
+    align-items:center;
     z-index:50;
-    backdrop-filter:blur(16px) saturate(150%);
     background:rgba(7,7,11,0.7);
     border-bottom:1px solid var(--border);
   }
@@ -68,11 +71,11 @@
     display:flex;
     align-items:center;
     justify-content:space-between;
-    padding-block:clamp(0.8rem,2vw,1.1rem);
+    width:100%;
   }
   .wordmark{
     font-weight:800;
-    font-size:clamp(1.05rem,3vw,1.3rem);
+    font-size:clamp(1rem,3vw,1.25rem);
     letter-spacing:-0.02em;
     cursor:pointer;
     user-select:none;
@@ -86,9 +89,9 @@
     box-shadow:0 0 12px var(--accent-glow);
   }
   .nav-cta{
-    font-size:0.8rem;
+    font-size:0.72rem;
     font-weight:600;
-    padding:0.5rem 1rem;
+    padding:0.4rem 0.8rem;
     border-radius:999px;
     background:var(--surface-2);
     border:1px solid var(--border-strong);
@@ -96,40 +99,36 @@
     white-space:nowrap;
   }
 
-  /* ---------- HERO ---------- */
-  .hero{
-    padding-top:clamp(2.5rem,6vw,4.5rem);
-    padding-bottom:clamp(2rem,5vw,3rem);
+  /* ---------- MAIN (single, non-scrolling section) ---------- */
+  .main{
+    flex:1 1 auto;
+    min-height:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:stretch;
     text-align:center;
+    padding-block:clamp(0.6rem,2vh,1.2rem);
+    overflow-y:auto;
   }
+
+  .view{
+    display:none;
+    flex-direction:column;
+    align-items:center;
+  }
+  .view.active{display:flex;}
+
   .tagline{
     color:var(--text-dim);
-    font-size:clamp(0.95rem,2.2vw,1.15rem);
-    margin-top:0.5rem;
+    font-size:clamp(0.85rem,2vw,1rem);
     font-weight:500;
-  }
-  .badge-row{
-    display:flex;
-    justify-content:center;
-    gap:0.5rem;
-    margin-top:1rem;
-    flex-wrap:wrap;
-  }
-  .pill{
-    font-size:0.72rem;
-    font-weight:600;
-    letter-spacing:0.02em;
-    padding:0.35rem 0.7rem;
-    border-radius:999px;
-    border:1px solid var(--border-strong);
-    color:var(--text-dim);
-    background:var(--surface);
   }
 
   .clock-display{
-    margin:clamp(1.8rem,5vw,2.8rem) auto 0;
+    margin-top:clamp(0.5rem,2vh,1rem);
     font-variant-numeric:tabular-nums;
-    font-size:clamp(2.8rem,11vw,5.5rem);
+    font-size:clamp(2.1rem,8vw,3.6rem);
     font-weight:800;
     letter-spacing:-0.03em;
     background:linear-gradient(180deg,#fff,#b9b9d0);
@@ -140,8 +139,8 @@
   }
   .clock-sub{
     color:var(--text-faint);
-    font-size:clamp(0.75rem,2vw,0.9rem);
-    margin-top:0.6rem;
+    font-size:clamp(0.68rem,1.8vw,0.8rem);
+    margin-top:0.35rem;
     font-weight:500;
   }
 
@@ -154,40 +153,41 @@
   }
 
   .setup-card{
-    max-width:30rem;
-    margin:clamp(2rem,5vw,3rem) auto 0;
-    padding:clamp(1.5rem,4vw,2.2rem);
+    width:100%;
+    max-width:26rem;
+    margin:clamp(0.7rem,2.5vh,1.2rem) auto 0;
+    padding:clamp(0.9rem,2.5vh,1.3rem) clamp(1rem,4vw,1.5rem);
   }
 
   .picker-row{
     display:flex;
     align-items:center;
     justify-content:center;
-    gap:clamp(0.4rem,2vw,0.8rem);
-    margin-bottom:1.5rem;
+    gap:clamp(0.35rem,2vw,0.7rem);
+    margin-bottom:0.9rem;
   }
   .wheel{
     position:relative;
-    width:clamp(4.2rem,16vw,5.5rem);
-    height:9.5rem;
+    width:clamp(3.6rem,14vw,4.6rem);
+    height:6.6rem;
     overflow:hidden;
     border-radius:var(--radius-md);
     background:var(--surface-2);
     border:1px solid var(--border);
-    -webkit-mask-image:linear-gradient(180deg,transparent,#000 28%,#000 72%,transparent);
-    mask-image:linear-gradient(180deg,transparent,#000 28%,#000 72%,transparent);
+    -webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);
+    mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);
   }
   .wheel-track{
     display:flex;
     flex-direction:column;
     align-items:center;
     transition:transform .35s cubic-bezier(.2,.9,.25,1);
-    padding-block:3.75rem;
+    padding-block:2.6rem;
   }
   .wheel-item{
-    height:2rem;
-    line-height:2rem;
-    font-size:1.4rem;
+    height:1.5rem;
+    line-height:1.5rem;
+    font-size:1.1rem;
     font-weight:700;
     font-variant-numeric:tabular-nums;
     color:var(--text-faint);
@@ -195,7 +195,7 @@
   }
   .wheel-item.active{
     color:var(--text);
-    font-size:1.7rem;
+    font-size:1.3rem;
   }
   .wheel-btns{
     position:absolute;
@@ -205,7 +205,7 @@
     justify-content:space-between;
   }
   .wheel-btn{
-    height:2.2rem;
+    height:1.6rem;
     border:none;
     background:transparent;
     color:transparent;
@@ -213,7 +213,7 @@
   }
   .wheel-mid-tap{flex:1; background:transparent; border:none; cursor:grab;}
   .colon{
-    font-size:1.8rem;
+    font-size:1.4rem;
     font-weight:800;
     color:var(--text-faint);
   }
@@ -226,12 +226,12 @@
     border:1px solid var(--border);
   }
   .ampm-btn{
-    padding:0.5rem 0.9rem;
+    padding:0.4rem 0.7rem;
     background:var(--surface-2);
     border:none;
     color:var(--text-faint);
     font-weight:700;
-    font-size:0.85rem;
+    font-size:0.75rem;
     cursor:pointer;
     transition:background .2s,color .2s;
   }
@@ -240,25 +240,25 @@
     color:#fff;
   }
 
-  /* ---------- TEST ALARM TOGGLE ---------- */
+  /* ---------- TEST ALARM BUTTON ---------- */
   .test-alarm-row{
     display:flex;
     align-items:center;
     justify-content:center;
     width:100%;
-    gap:0.5rem;
-    padding:0.75rem 0.9rem;
+    gap:0.4rem;
+    padding:0.6rem 0.8rem;
     border-radius:var(--radius-md);
     background:var(--surface-2);
     border:1px dashed var(--border-strong);
-    margin-bottom:1rem;
+    margin-bottom:0.7rem;
     cursor:pointer;
     transition:border-color .2s, background .2s, transform .15s;
   }
   .test-alarm-row:hover{border-color:var(--accent); background:rgba(124,92,255,0.08);}
   .test-alarm-row:active{transform:scale(.98);}
   .test-alarm-text{
-    font-size:0.8rem;
+    font-size:0.74rem;
     font-weight:600;
     color:var(--text-dim);
     text-align:center;
@@ -266,13 +266,13 @@
 
   .save-btn{
     width:100%;
-    padding:0.95rem;
+    padding:0.75rem;
     border-radius:var(--radius-md);
     border:none;
     background:linear-gradient(135deg,var(--accent),var(--accent-2));
     color:#fff;
     font-weight:700;
-    font-size:1rem;
+    font-size:0.92rem;
     cursor:pointer;
     box-shadow:0 10px 30px -8px var(--accent-glow);
     transition:transform .15s, box-shadow .15s, filter .15s;
@@ -286,35 +286,39 @@
   .free-note{
     text-align:center;
     color:var(--green);
-    font-size:0.82rem;
+    font-size:0.74rem;
     font-weight:600;
-    margin-top:0.9rem;
+    margin-top:0.6rem;
   }
 
   .alarms-list{
-    max-width:30rem;
-    margin:1.2rem auto 0;
+    width:100%;
+    max-width:26rem;
+    margin:0.6rem auto 0;
     display:flex;
     flex-direction:column;
-    gap:0.6rem;
+    gap:0.4rem;
+    max-height:5.6rem;
+    overflow-y:auto;
   }
   .alarm-row{
     display:flex;
     align-items:center;
     justify-content:space-between;
-    padding:0.85rem 1.1rem;
+    padding:0.55rem 0.9rem;
     border-radius:var(--radius-md);
     background:var(--surface);
     border:1px solid var(--border);
     animation:slideIn .35s cubic-bezier(.2,.9,.25,1);
+    flex:0 0 auto;
   }
   @keyframes slideIn{from{opacity:0; transform:translateY(-8px) scale(.98);} to{opacity:1; transform:none;}}
-  .alarm-time{font-weight:700; font-size:1.05rem; font-variant-numeric:tabular-nums;}
-  .alarm-label{color:var(--text-faint); font-size:0.75rem; margin-top:0.1rem;}
+  .alarm-time{font-weight:700; font-size:0.9rem; font-variant-numeric:tabular-nums;}
+  .alarm-label{color:var(--text-faint); font-size:0.68rem; margin-top:0.05rem;}
 
   .switch{
-    width:2.6rem;
-    height:1.5rem;
+    width:2.3rem;
+    height:1.3rem;
     border-radius:999px;
     background:var(--surface-2);
     border:1px solid var(--border-strong);
@@ -327,40 +331,35 @@
   .switch-knob{
     position:absolute;
     top:2px;left:2px;
-    width:1.15rem;height:1.15rem;
+    width:0.95rem;height:0.95rem;
     border-radius:50%;
     background:#fff;
     transition:transform .2s cubic-bezier(.2,.9,.25,1);
   }
-  .switch.on .switch-knob{transform:translateX(1.05rem);}
+  .switch.on .switch-knob{transform:translateX(0.95rem);}
 
   .demo-trigger{
     display:block;
     text-align:center;
-    margin:2rem auto 0;
+    margin:0.7rem auto 0;
     color:var(--text-dim);
-    font-size:0.85rem;
+    font-size:0.72rem;
     font-weight:600;
     background:none;
     border:1px dashed var(--border-strong);
-    padding:0.7rem 1.2rem;
+    padding:0.5rem 1rem;
     border-radius:999px;
     cursor:pointer;
     transition:border-color .2s, color .2s, background .2s;
   }
   .demo-trigger:hover{border-color:var(--accent); color:var(--text); background:rgba(124,92,255,0.08);}
 
-  /* ---------- SECTION generic ---------- */
-  section{
-    padding-block:clamp(2.5rem,6vw,4.5rem);
-  }
-
-  /* ---------- RINGING SECTION ---------- */
+  /* ---------- RINGING VIEW ---------- */
   .ring-section{
     border-radius:var(--radius-lg);
-    margin-inline:auto;
-    max-width:40rem;
-    padding:clamp(2rem,6vw,3.5rem) clamp(1.3rem,5vw,2.5rem);
+    width:100%;
+    max-width:26rem;
+    padding:clamp(1.2rem,4vh,2rem) clamp(1.2rem,4vw,2rem);
     text-align:center;
     background:var(--surface);
     border:1px solid var(--border);
@@ -382,32 +381,26 @@
   }
   .ring-eyebrow{
     color:var(--text-faint);
-    font-size:0.8rem;
+    font-size:0.75rem;
     font-weight:700;
     letter-spacing:0.08em;
     text-transform:uppercase;
   }
   .ring-time{
-    font-size:clamp(3rem,13vw,5.5rem);
+    font-size:clamp(2.4rem,10vw,4rem);
     font-weight:800;
     letter-spacing:-0.03em;
-    margin-top:0.4rem;
+    margin-top:0.3rem;
     font-variant-numeric:tabular-nums;
   }
-  .ring-msg{
-    font-size:clamp(1.1rem,3vw,1.4rem);
-    font-weight:700;
-    margin-top:0.5rem;
-    color:var(--text);
-  }
   .bell-icon{
-    width:3.2rem;height:3.2rem;
+    width:2.6rem;height:2.6rem;
     margin-inline:auto;
-    margin-top:1rem;
+    margin-top:0.6rem;
     display:none;
     align-items:center;
     justify-content:center;
-    font-size:2.2rem;
+    font-size:1.9rem;
   }
   .ring-section.ringing .bell-icon{display:flex; animation:bellShake 1s ease-in-out infinite;}
   @keyframes bellShake{
@@ -418,19 +411,19 @@
   }
 
   .ring-buttons{
-    margin-top:clamp(1.8rem,5vw,2.5rem);
+    margin-top:clamp(1.1rem,3.5vh,1.8rem);
     display:flex;
     flex-direction:column;
     align-items:center;
-    gap:1rem;
+    gap:0.8rem;
   }
   .btn-awake{
-    padding:0.6rem 1.3rem;
+    padding:0.5rem 1.1rem;
     border-radius:999px;
     border:1px solid var(--border-strong);
     background:var(--surface-2);
     color:var(--text-faint);
-    font-size:0.82rem;
+    font-size:0.76rem;
     font-weight:600;
     cursor:pointer;
     order:2;
@@ -441,13 +434,13 @@
   .btn-snooze{
     order:1;
     width:100%;
-    max-width:20rem;
-    padding:clamp(1.1rem,4vw,1.5rem);
+    max-width:18rem;
+    padding:clamp(0.9rem,3vh,1.2rem);
     border-radius:var(--radius-lg);
     border:none;
     background:linear-gradient(135deg,var(--accent),var(--accent-2));
     color:#fff;
-    font-size:clamp(1.2rem,4vw,1.6rem);
+    font-size:clamp(1.05rem,3.5vw,1.35rem);
     font-weight:800;
     cursor:pointer;
     box-shadow:0 0 0 0 var(--accent-glow), 0 20px 50px -12px var(--accent-glow);
@@ -463,28 +456,27 @@
   }
   .btn-snooze .lock-icon{
     font-size:0.85em;
-    margin-right:0.35rem;
-    vertical-align:2%;
+    margin-right:0.3rem;
   }
   .btn-snooze small{
     display:block;
-    font-size:0.72rem;
+    font-size:0.68rem;
     font-weight:600;
     opacity:0.85;
-    margin-top:0.3rem;
+    margin-top:0.25rem;
   }
 
   .countdown-wrap{
     display:none;
-    margin-top:1.5rem;
+    margin-top:1.1rem;
   }
   .ring-section.snoozing .countdown-wrap{display:block;}
   .ring-section.snoozing .ring-buttons{display:none;}
-  .countdown-label{color:var(--green); font-weight:700; font-size:0.95rem;}
+  .countdown-label{color:var(--green); font-weight:700; font-size:0.85rem;}
   .countdown-bar{
     width:100%;
-    max-width:20rem;
-    margin:0.8rem auto 0;
+    max-width:18rem;
+    margin:0.6rem auto 0;
     height:6px;
     border-radius:999px;
     background:var(--surface-2);
@@ -495,12 +487,6 @@
     width:100%;
     background:linear-gradient(90deg,var(--green),#2bb96b);
     transition:width 1s linear;
-  }
-
-  .idle-note{
-    margin-top:1.6rem;
-    color:var(--text-faint);
-    font-size:0.8rem;
   }
 
   /* ---------- MODAL (pricing / checkout / success / rating) ---------- */
@@ -878,28 +864,6 @@
   }
   .rating-close-link:hover{color:var(--text-dim);}
 
-  /* ---------- FOOTER ---------- */
-  footer{
-    text-align:center;
-    padding:clamp(2.5rem,6vw,3.5rem) 1rem clamp(3rem,7vw,4rem);
-    color:var(--text-faint);
-    font-size:0.8rem;
-    border-top:1px solid var(--border);
-    margin-top:clamp(2rem,5vw,3rem);
-  }
-  footer .legal{
-    max-width:34rem;
-    margin:0.9rem auto 0;
-    line-height:1.7;
-    font-size:0.72rem;
-    opacity:0.7;
-  }
-  footer .studio{
-    margin-top:1.4rem;
-    font-weight:600;
-    color:var(--text-dim);
-  }
-
   /* ---------- TOAST ---------- */
   .toast{
     position:fixed;
@@ -923,9 +887,9 @@
   }
   .toast.show{transform:translate(-50%,0);}
 
-  @media(max-width:420px){
-    .wheel{height:8rem;}
-    .wheel-track{padding-block:3rem;}
+  @media(max-height:600px){
+    .wheel{height:5.4rem;}
+    .wheel-track{padding-block:2.2rem;}
   }
 </style>
 </head>
@@ -938,93 +902,78 @@
   </div>
 </nav>
 
-<!-- ================= HERO ================= -->
-<section class="hero">
+<main class="main">
   <div class="wrap">
-    <p class="tagline">Wake up free. Snooze premium.</p>
-    <div class="badge-row">
-      <span class="pill">✓ No credit card to set an alarm</span>
-      <span class="pill">⚡ Trusted by 2M+ tired people</span>
-    </div>
 
-    <div class="clock-display" id="liveClock">--:--:--</div>
-    <div class="clock-sub" id="liveDate">Loading time…</div>
+    <!-- ================= SETUP VIEW ================= -->
+    <div class="view active" id="setupView">
+      <p class="tagline">Wake up free. Snooze premium.</p>
 
-    <div class="card setup-card">
-      <div class="picker-row">
-        <div class="wheel" id="hourWheel">
-          <div class="wheel-track" id="hourTrack"></div>
-          <div class="wheel-btns">
-            <button class="wheel-btn" aria-label="hour up" data-wheel="hour" data-dir="-1">▲</button>
-            <div class="wheel-mid-tap"></div>
-            <button class="wheel-btn" aria-label="hour down" data-wheel="hour" data-dir="1">▼</button>
+      <div class="clock-display" id="liveClock">--:--:--</div>
+      <div class="clock-sub" id="liveDate">Loading time…</div>
+
+      <div class="card setup-card">
+        <div class="picker-row">
+          <div class="wheel" id="hourWheel">
+            <div class="wheel-track" id="hourTrack"></div>
+            <div class="wheel-btns">
+              <button class="wheel-btn" aria-label="hour up" data-wheel="hour" data-dir="-1">▲</button>
+              <div class="wheel-mid-tap"></div>
+              <button class="wheel-btn" aria-label="hour down" data-wheel="hour" data-dir="1">▼</button>
+            </div>
+          </div>
+          <div class="colon">:</div>
+          <div class="wheel" id="minWheel">
+            <div class="wheel-track" id="minTrack"></div>
+            <div class="wheel-btns">
+              <button class="wheel-btn" aria-label="minute up" data-wheel="min" data-dir="-1">▲</button>
+              <div class="wheel-mid-tap"></div>
+              <button class="wheel-btn" aria-label="minute down" data-wheel="min" data-dir="1">▼</button>
+            </div>
+          </div>
+          <div class="ampm-toggle">
+            <button class="ampm-btn active" id="amBtn">AM</button>
+            <button class="ampm-btn" id="pmBtn">PM</button>
           </div>
         </div>
-        <div class="colon">:</div>
-        <div class="wheel" id="minWheel">
-          <div class="wheel-track" id="minTrack"></div>
-          <div class="wheel-btns">
-            <button class="wheel-btn" aria-label="minute up" data-wheel="min" data-dir="-1">▲</button>
-            <div class="wheel-mid-tap"></div>
-            <button class="wheel-btn" aria-label="minute down" data-wheel="min" data-dir="1">▼</button>
-          </div>
-        </div>
-        <div class="ampm-toggle">
-          <button class="ampm-btn active" id="amBtn">AM</button>
-          <button class="ampm-btn" id="pmBtn">PM</button>
-        </div>
-      </div>
 
-      <button type="button" class="test-alarm-row" id="testAlarmBtn">
-        <span class="test-alarm-text">⏱ Add alarm for next 1 min to test this app</span>
-      </button>
-
-      <button class="save-btn" id="saveAlarmBtn">Save Alarm</button>
-      <p class="free-note">Setting alarms: FREE forever ✓</p>
-    </div>
-
-    <div class="alarms-list" id="alarmsList"></div>
-
-    <button class="demo-trigger" id="triggerDemoBtn">▶ Trigger Demo Alarm</button>
-  </div>
-</section>
-
-<!-- ================= RINGING ================= -->
-<section id="ringingSection">
-  <div class="wrap">
-    <div class="ring-section" id="ringCard">
-      <div class="ring-eyebrow" id="ringEyebrow">Alarm idle</div>
-      <div class="ring-time" id="ringTime">--:--</div>
-      <div class="ring-msg" id="ringMsg">Set an alarm above, or trigger the demo.</div>
-      <div class="bell-icon">🔔</div>
-
-      <div class="ring-buttons" id="ringButtons">
-        <button class="btn-snooze" id="snoozeBtn">
-          <span class="lock-icon" id="snoozeLockIcon">🔒</span>SNOOZE 😴
-          <small id="snoozePriceLabel">from $199</small>
+        <button type="button" class="test-alarm-row" id="testAlarmBtn">
+          <span class="test-alarm-text">⏱ Add alarm for next 1 min to test this app</span>
         </button>
-        <button class="btn-awake" id="awakeBtn">I'M AWAKE</button>
+
+        <button class="save-btn" id="saveAlarmBtn">Save Alarm</button>
+        <p class="free-note">Setting alarms: FREE forever ✓</p>
       </div>
 
-      <div class="countdown-wrap" id="countdownWrap">
-        <div class="countdown-label" id="countdownLabel">Premium sleep in progress — 5:00</div>
-        <div class="countdown-bar"><div class="countdown-fill" id="countdownFill"></div></div>
-      </div>
+      <div class="alarms-list" id="alarmsList"></div>
 
-      <p class="idle-note" id="idleNote">This section updates live — no page reload, ever.</p>
+      <button class="demo-trigger" id="triggerDemoBtn">▶ Trigger Demo Alarm</button>
     </div>
-  </div>
-</section>
 
-<footer>
-  <div class="wrap">
-    <div>SnoozePro™ — Sleep responsibly.</div>
-    <p class="legal">
-      SnoozePro™ is not responsible for missed flights, missed meetings, or missed opportunities caused by the responsible use of our snooze product. Cancel anytime* (*you won't). All prices subject to surge pricing based on demand for sleep. Void where consciousness is required.
-    </p>
-    <div class="studio">Another satisfied product by [Studio Name]</div>
+    <!-- ================= RINGING VIEW ================= -->
+    <div class="view" id="ringingView">
+      <div class="ring-section" id="ringCard">
+        <div class="ring-eyebrow" id="ringEyebrow">Alarm ringing</div>
+        <div class="ring-time" id="ringTime">--:--</div>
+        <div class="bell-icon">🔔</div>
+
+        <div class="ring-buttons" id="ringButtons">
+          <button class="btn-snooze" id="snoozeBtn">
+            <span class="lock-icon" id="snoozeLockIcon">🔒</span>SNOOZE 😴
+            <small id="snoozePriceLabel">from $199</small>
+          </button>
+          <button class="btn-awake" id="awakeBtn">I'M AWAKE</button>
+        </div>
+
+        <div class="countdown-wrap" id="countdownWrap">
+          <div class="countdown-label" id="countdownLabel">Premium sleep in progress — 5:00</div>
+          <div class="countdown-bar"><div class="countdown-fill" id="countdownFill"></div></div>
+        </div>
+      </div>
+    </div>
+
   </div>
-</footer>
+</main>
 
 <!-- ================= MODAL (pricing → checkout → success → rating) ================= -->
 <div class="modal-overlay" id="modalOverlay">
@@ -1135,20 +1084,26 @@
 (function(){
   "use strict";
 
+  function pad(n){return n.toString().padStart(2,'0');}
+  function to12(date){
+    let h = date.getHours();
+    const ampm = h >= 12 ? 'PM' : 'AM';
+    h = h % 12; if(h === 0) h = 12;
+    return { hour:h, min:date.getMinutes(), ampm };
+  }
+
   /* ---------- LIVE CLOCK ---------- */
   const liveClock = document.getElementById('liveClock');
   const liveDate = document.getElementById('liveDate');
-  function pad(n){return n.toString().padStart(2,'0');}
   function tickClock(){
     const now = new Date();
-    let h = now.getHours();
-    const ampm = h >= 12 ? 'PM' : 'AM';
-    h = h % 12; if(h === 0) h = 12;
-    liveClock.textContent = `${pad(h)}:${pad(now.getMinutes())}:${pad(now.getSeconds())} ${ampm}`;
+    const t = to12(now);
+    liveClock.textContent = `${pad(t.hour)}:${pad(t.min)}:${pad(now.getSeconds())} ${t.ampm}`;
     liveDate.textContent = now.toLocaleDateString(undefined,{weekday:'long', month:'long', day:'numeric'});
+    if(ringCard.classList.contains('ringing') || ringCard.classList.contains('snoozing')){
+      ringTime.textContent = `${pad(t.hour)}:${pad(t.min)} ${t.ampm}`;
+    }
   }
-  tickClock();
-  setInterval(tickClock, 1000);
 
   /* ---------- TOAST ---------- */
   const toastEl = document.getElementById('toast');
@@ -1158,6 +1113,43 @@
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(()=> toastEl.classList.remove('show'), ms);
+  }
+
+  /* ---------- ALARM SOUND (Web Audio, no external assets) ---------- */
+  let audioCtx = null;
+  let alarmBeepTimer = null;
+  function ensureAudioCtx(){
+    if(!audioCtx){
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if(Ctx) audioCtx = new Ctx();
+    }
+    if(audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+  function beepOnce(){
+    const ctx = ensureAudioCtx();
+    if(!ctx) return;
+    const t0 = ctx.currentTime;
+    [0, 0.16].forEach(offset=>{
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'square';
+      osc.frequency.value = 1046.5;
+      gain.gain.setValueAtTime(0.0001, t0 + offset);
+      gain.gain.exponentialRampToValueAtTime(0.22, t0 + offset + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + offset + 0.14);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(t0 + offset);
+      osc.stop(t0 + offset + 0.15);
+    });
+  }
+  function startAlarmSound(){
+    stopAlarmSound();
+    beepOnce();
+    alarmBeepTimer = setInterval(beepOnce, 650);
+  }
+  function stopAlarmSound(){
+    if(alarmBeepTimer){ clearInterval(alarmBeepTimer); alarmBeepTimer = null; }
   }
 
   /* ---------- TIME WHEELS ---------- */
@@ -1178,12 +1170,16 @@
   buildWheel(document.getElementById('hourTrack'), hours, v=>pad(v));
   buildWheel(document.getElementById('minTrack'), mins, v=>pad(v));
 
+  function wheelItemHeight(){
+    return window.matchMedia('(max-height:600px)').matches ? 24 : 24;
+  }
+
   function renderWheel(kind){
     const track = document.getElementById(kind === 'hour' ? 'hourTrack' : 'minTrack');
     const items = track.querySelectorAll('.wheel-item');
     const values = kind === 'hour' ? hours : mins;
     const idx = values.indexOf(state[kind]);
-    const itemH = 32; // px, matches .wheel-item height
+    const itemH = wheelItemHeight();
     track.style.transform = `translateY(${ -idx * itemH }px)`;
     items.forEach((it,i)=> it.classList.toggle('active', i === idx));
   }
@@ -1196,6 +1192,14 @@
     renderWheel(kind);
   }
 
+  function setWheelsTo(hour, min, ampm){
+    state.hour = hour; state.min = min; state.ampm = ampm;
+    renderWheel('hour');
+    renderWheel('min');
+    amBtn.classList.toggle('active', ampm === 'AM');
+    pmBtn.classList.toggle('active', ampm === 'PM');
+  }
+
   document.querySelectorAll('.wheel-btn').forEach(btn=>{
     btn.addEventListener('click', ()=>{
       stepWheel(btn.dataset.wheel, parseInt(btn.dataset.dir,10));
@@ -1205,7 +1209,7 @@
   // drag / swipe support on wheels
   function enableDrag(wheelEl, kind){
     let startY = 0, dragging = false, accum = 0;
-    const threshold = 28;
+    const threshold = 24;
     function start(y){ dragging = true; startY = y; accum = 0; }
     function move(y){
       if(!dragging) return;
@@ -1245,10 +1249,9 @@
   let testAlarmTimer = null;
 
   saveBtn.addEventListener('click', ()=>{
+    ensureAudioCtx();
     const timeStr = `${pad(state.hour)}:${pad(state.min)} ${state.ampm}`;
     alarms.push({ time: timeStr, on: true, id: Date.now(), label:'Everyday' });
-    lastAlarmTime = { hour: state.hour, min: state.min, ampm: state.ampm };
-    updateRingIdleDisplay();
     renderAlarms();
 
     saveBtn.textContent = 'Saved ✓';
@@ -1259,16 +1262,21 @@
     }, 1300);
   });
 
-  /* ---------- 1-MINUTE TEST ALARM (fires for real, 60s later) ---------- */
+  /* ---------- 1-MINUTE TEST ALARM (real clock time, fires for real) ---------- */
   const testAlarmBtn = document.getElementById('testAlarmBtn');
   testAlarmBtn.addEventListener('click', ()=>{
-    alarms.push({ time:'Test alarm', on:true, id: Date.now(), label:'Rings in 1 minute ⏱' });
+    ensureAudioCtx();
+    const fireDate = new Date(Date.now() + 60000);
+    const t = to12(fireDate);
+    setWheelsTo(t.hour, t.min, t.ampm);
+
+    const timeStr = `${pad(t.hour)}:${pad(t.min)} ${t.ampm}`;
+    alarms.push({ time: timeStr, on:true, id: Date.now(), label:'Test alarm · rings in 1 min ⏱' });
     renderAlarms();
-    showToast('Test alarm set — rings in 1 minute ⏱');
+    showToast(`Test alarm set for ${timeStr}`);
 
     clearTimeout(testAlarmTimer);
     testAlarmTimer = setTimeout(()=>{
-      showToast('⏰ Test alarm firing!');
       setRingingState();
     }, 60000);
   });
@@ -1296,20 +1304,29 @@
     });
   }
 
+  /* ---------- SETUP / RINGING VIEW SWITCH (single page, no scroll) ---------- */
+  const setupView = document.getElementById('setupView');
+  const ringingView = document.getElementById('ringingView');
+  function showSetupView(){
+    setupView.classList.add('active');
+    ringingView.classList.remove('active');
+  }
+  function showRingingView(){
+    ringingView.classList.add('active');
+    setupView.classList.remove('active');
+  }
+
   /* ---------- RINGING / SNOOZE / MODAL FLOW ---------- */
   const ringCard = document.getElementById('ringCard');
   const ringEyebrow = document.getElementById('ringEyebrow');
   const ringTime = document.getElementById('ringTime');
-  const ringMsg = document.getElementById('ringMsg');
   const ringButtons = document.getElementById('ringButtons');
   const countdownWrap = document.getElementById('countdownWrap');
   const countdownLabel = document.getElementById('countdownLabel');
   const countdownFill = document.getElementById('countdownFill');
-  const idleNote = document.getElementById('idleNote');
   const snoozePriceLabel = document.getElementById('snoozePriceLabel');
   const snoozeLockIcon = document.getElementById('snoozeLockIcon');
 
-  let lastAlarmTime = { hour: 7, min: 0, ampm: 'AM' };
   let snoozeRound = 0; // escalation counter
   const priceSteps = [199, 299, 499];
   let currentSinglePrice = priceSteps[0];
@@ -1320,42 +1337,29 @@
     return priceSteps[Math.min(snoozeRound, priceSteps.length - 1)];
   }
 
-  function updateRingIdleDisplay(){
-    ringTime.textContent = `${pad(lastAlarmTime.hour)}:${pad(lastAlarmTime.min)} ${lastAlarmTime.ampm}`;
-  }
-  updateRingIdleDisplay();
-
-  function setIdleState(){
-    ringCard.classList.remove('ringing','snoozing');
-    ringEyebrow.textContent = 'Alarm idle';
-    ringMsg.textContent = 'Set an alarm above, or trigger the demo.';
-    ringButtons.style.display = 'flex';
-    countdownWrap.style.display = 'none';
-    idleNote.style.display = 'block';
-  }
-
   function setRingingState(){
+    showRingingView();
     ringCard.classList.add('ringing');
     ringCard.classList.remove('snoozing');
     ringEyebrow.textContent = 'Alarm ringing';
-    ringMsg.textContent = 'Wake up, champion';
     ringButtons.style.display = 'flex';
     countdownWrap.style.display = 'none';
-    idleNote.style.display = 'none';
     snoozeUnlocked = false;
     snoozeLockIcon.style.display = 'inline';
     snoozePriceLabel.textContent = `from $${currentPriceForRound()}`;
-    ringCard.scrollIntoView({behavior:'smooth', block:'center'});
+    tickClock();
+    startAlarmSound();
   }
 
-  function triggerDemoAlarm(){
+  document.getElementById('triggerDemoBtn').addEventListener('click', ()=>{
+    ensureAudioCtx();
     setRingingState();
-  }
-  document.getElementById('triggerDemoBtn').addEventListener('click', triggerDemoAlarm);
+  });
 
   document.getElementById('awakeBtn').addEventListener('click', ()=>{
     clearInterval(countdownTimer);
-    setIdleState();
+    stopAlarmSound();
+    showSetupView();
     showToast('Wow. An overachiever.');
     snoozeRound = 0;
   });
@@ -1500,19 +1504,17 @@
 
   function finishCheckoutFlow(){
     closeModal();
-    document.getElementById('ringingSection').scrollIntoView({behavior:'smooth', block:'center'});
     startSnoozingCountdown();
   }
 
   /* ---------- SNOOZE COUNTDOWN (10 real seconds = "5:00") ---------- */
   function startSnoozingCountdown(){
+    stopAlarmSound();
     ringCard.classList.remove('ringing');
     ringCard.classList.add('snoozing');
     ringEyebrow.textContent = 'Snoozing';
-    ringMsg.textContent = 'Cozy mode activated';
     ringButtons.style.display = 'none';
     countdownWrap.style.display = 'block';
-    idleNote.style.display = 'none';
 
     let secondsLeft = 10;
     const totalFakeSeconds = 300; // "5:00"
@@ -1556,6 +1558,7 @@
   function resetDemo(){
     clearInterval(countdownTimer);
     clearTimeout(testAlarmTimer);
+    stopAlarmSound();
     alarms = [];
     renderAlarms();
     snoozeRound = 0;
@@ -1564,14 +1567,13 @@
     closeModal();
     showStep('pricing');
     ratingStars.forEach(s=> s.classList.remove('filled'));
-    setIdleState();
-    window.scrollTo({top:0, behavior:'smooth'});
+    showSetupView();
     showToast('Demo reset ✓');
   }
 
   /* init */
-  setIdleState();
-  updatePaywallPrices();
+  tickClock();
+  setInterval(tickClock, 1000);
 })();
 </script>
 </body>
