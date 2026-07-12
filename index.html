@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SnoozePro™ — Wake Up Free. Snooze Premium.</title>
+<meta name="description" content="Setting alarms is free. Snoozing is premium. SnoozePro™.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07070b;
+    --bg-2:#0d0d14;
+    --surface:#12121a;
+    --surface-2:#181822;
+    --border:rgba(255,255,255,0.08);
+    --border-strong:rgba(255,255,255,0.14);
+    --text:#f5f5f7;
+    --text-dim:#9a9aa5;
+    --text-faint:#5c5c68;
+    --accent:#7c5cff;
+    --accent-2:#5b8cff;
+    --accent-glow:rgba(124,92,255,0.45);
+    --green:#3ddc84;
+    --red:#ff5c5c;
+    --gold:#ffcf5c;
+    --radius-lg:1.5rem;
+    --radius-md:1rem;
+    --radius-sm:0.6rem;
+    --shadow-soft:0 20px 60px -20px rgba(0,0,0,0.6);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(124,92,255,0.18), transparent),
+      radial-gradient(ellipse 60% 40% at 90% 20%, rgba(91,140,255,0.10), transparent),
+      var(--bg);
+    color:var(--text);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    min-height:100vh;
+  }
+
+  a{color:inherit;}
+  button{font-family:inherit;}
+
+  .wrap{
+    width:100%;
+    max-width:72rem;
+    margin:0 auto;
+    padding-inline:clamp(1.1rem,4vw,2.5rem);
+  }
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    backdrop-filter:blur(16px) saturate(150%);
+    background:rgba(7,7,11,0.7);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding-block:clamp(0.8rem,2vw,1.1rem);
+  }
+  .wordmark{
+    font-weight:800;
+    font-size:clamp(1.05rem,3vw,1.3rem);
+    letter-spacing:-0.02em;
+    cursor:pointer;
+    user-select:none;
+    display:flex;
+    align-items:center;
+    gap:0.4rem;
+  }
+  .wordmark .dot{
+    width:0.5rem;height:0.5rem;border-radius:50%;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    box-shadow:0 0 12px var(--accent-glow);
+  }
+  .nav-cta{
+    font-size:0.8rem;
+    font-weight:600;
+    padding:0.5rem 1rem;
+    border-radius:999px;
+    background:var(--surface-2);
+    border:1px solid var(--border-strong);
+    color:var(--text-dim);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding-top:clamp(2.5rem,6vw,4.5rem);
+    padding-bottom:clamp(2rem,5vw,3rem);
+    text-align:center;
+  }
+  .tagline{
+    color:var(--text-dim);
+    font-size:clamp(0.95rem,2.2vw,1.15rem);
+    margin-top:0.5rem;
+    font-weight:500;
+  }
+  .badge-row{
+    display:flex;
+    justify-content:center;
+    gap:0.5rem;
+    margin-top:1rem;
+    flex-wrap:wrap;
+  }
+  .pill{
+    font-size:0.72rem;
+    font-weight:600;
+    letter-spacing:0.02em;
+    padding:0.35rem 0.7rem;
+    border-radius:999px;
+    border:1px solid var(--border-strong);
+    color:var(--text-dim);
+    background:var(--surface);
+  }
+
+  .clock-display{
+    margin:clamp(1.8rem,5vw,2.8rem) auto 0;
+    font-variant-numeric:tabular-nums;
+    font-size:clamp(2.8rem,11vw,5.5rem);
+    font-weight:800;
+    letter-spacing:-0.03em;
+    background:linear-gradient(180deg,#fff,#b9b9d0);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    line-height:1;
+  }
+  .clock-sub{
+    color:var(--text-faint);
+    font-size:clamp(0.75rem,2vw,0.9rem);
+    margin-top:0.6rem;
+    font-weight:500;
+  }
+
+  /* ---------- CARD ---------- */
+  .card{
+    background:linear-gradient(180deg,var(--surface),var(--bg-2));
+    border:1px solid var(--border);
+    border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-soft);
+  }
+
+  .setup-card{
+    max-width:30rem;
+    margin:clamp(2rem,5vw,3rem) auto 0;
+    padding:clamp(1.5rem,4vw,2.2rem);
+  }
+
+  .picker-row{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:clamp(0.4rem,2vw,0.8rem);
+    margin-bottom:1.5rem;
+  }
+  .wheel{
+    position:relative;
+    width:clamp(4.2rem,16vw,5.5rem);
+    height:9.5rem;
+    overflow:hidden;
+    border-radius:var(--radius-md);
+    background:var(--surface-2);
+    border:1px solid var(--border);
+    -webkit-mask-image:linear-gradient(180deg,transparent,#000 28%,#000 72%,transparent);
+    mask-image:linear-gradient(180deg,transparent,#000 28%,#000 72%,transparent);
+  }
+  .wheel-track{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    transition:transform .35s cubic-bezier(.2,.9,.25,1);
+    padding-block:3.75rem;
+  }
+  .wheel-item{
+    height:2rem;
+    line-height:2rem;
+    font-size:1.4rem;
+    font-weight:700;
+    font-variant-numeric:tabular-nums;
+    color:var(--text-faint);
+    transition:color .2s, transform .2s;
+  }
+  .wheel-item.active{
+    color:var(--text);
+    font-size:1.7rem;
+  }
+  .wheel-btns{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+  }
+  .wheel-btn{
+    height:2.2rem;
+    border:none;
+    background:transparent;
+    color:transparent;
+    cursor:pointer;
+  }
+  .wheel-mid-tap{flex:1; background:transparent; border:none; cursor:grab;}
+  .colon{
+    font-size:1.8rem;
+    font-weight:800;
+    color:var(--text-faint);
+  }
+
+  .ampm-toggle{
+    display:flex;
+    flex-direction:column;
+    border-radius:var(--radius-md);
+    overflow:hidden;
+    border:1px solid var(--border);
+  }
+  .ampm-btn{
+    padding:0.5rem 0.9rem;
+    background:var(--surface-2);
+    border:none;
+    color:var(--text-faint);
+    font-weight:700;
+    font-size:0.85rem;
+    cursor:pointer;
+    transition:background .2s,color .2s;
+  }
+  .ampm-btn.active{
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:#fff;
+  }
+
+  .save-btn{
+    width:100%;
+    padding:0.95rem;
+    border-radius:var(--radius-md);
+    border:none;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:#fff;
+    font-weight:700;
+    font-size:1rem;
+    cursor:pointer;
+    box-shadow:0 10px 30px -8px var(--accent-glow);
+    transition:transform .15s, box-shadow .15s, filter .15s;
+    position:relative;
+    overflow:hidden;
+  }
+  .save-btn:hover{transform:translateY(-2px); box-shadow:0 16px 36px -8px var(--accent-glow);}
+  .save-btn:active{transform:translateY(0) scale(.98);}
+  .save-btn.success{background:linear-gradient(135deg,var(--green),#2bb96b);}
+
+  .free-note{
+    text-align:center;
+    color:var(--green);
+    font-size:0.82rem;
+    font-weight:600;
+    margin-top:0.9rem;
+  }
+
+  .alarms-list{
+    max-width:30rem;
+    margin:1.2rem auto 0;
+    display:flex;
+    flex-direction:column;
+    gap:0.6rem;
+  }
+  .alarm-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0.85rem 1.1rem;
+    border-radius:var(--radius-md);
+    background:var(--surface);
+    border:1px solid var(--border);
+    animation:slideIn .35s cubic-bezier(.2,.9,.25,1);
+  }
+  @keyframes slideIn{from{opacity:0; transform:translateY(-8px) scale(.98);} to{opacity:1; transform:none;}}
+  .alarm-time{font-weight:700; font-size:1.05rem; font-variant-numeric:tabular-nums;}
+  .alarm-label{color:var(--text-faint); font-size:0.75rem; margin-top:0.1rem;}
+
+  .switch{
+    width:2.6rem;
+    height:1.5rem;
+    border-radius:999px;
+    background:var(--surface-2);
+    border:1px solid var(--border-strong);
+    position:relative;
+    cursor:pointer;
+    flex-shrink:0;
+    transition:background .2s;
+  }
+  .switch.on{background:linear-gradient(135deg,var(--accent),var(--accent-2)); border-color:transparent;}
+  .switch-knob{
+    position:absolute;
+    top:2px;left:2px;
+    width:1.15rem;height:1.15rem;
+    border-radius:50%;
+    background:#fff;
+    transition:transform .2s cubic-bezier(.2,.9,.25,1);
+  }
+  .switch.on .switch-knob{transform:translateX(1.05rem);}
+
+  .demo-trigger{
+    display:block;
+    text-align:center;
+    margin:2rem auto 0;
+    color:var(--text-dim);
+    font-size:0.85rem;
+    font-weight:600;
+    background:none;
+    border:1px dashed var(--border-strong);
+    padding:0.7rem 1.2rem;
+    border-radius:999px;
+    cursor:pointer;
+    transition:border-color .2s, color .2s, background .2s;
+  }
+  .demo-trigger:hover{border-color:var(--accent); color:var(--text); background:rgba(124,92,255,0.08);}
+
+  /* ---------- SECTION generic ---------- */
+  section{
+    padding-block:clamp(2.5rem,6vw,4.5rem);
+  }
+  .section-title{
+    text-align:center;
+    font-size:clamp(1.6rem,5vw,2.6rem);
+    font-weight:800;
+    letter-spacing:-0.02em;
+  }
+  .section-sub{
+    text-align:center;
+    color:var(--text-dim);
+    font-size:clamp(0.9rem,2.2vw,1.05rem);
+    margin-top:0.6rem;
+    max-width:32rem;
+    margin-inline:auto;
+  }
+
+  /* ---------- RINGING SECTION ---------- */
+  .ring-section{
+    border-radius:var(--radius-lg);
+    margin-inline:auto;
+    max-width:40rem;
+    padding:clamp(2rem,6vw,3.5rem) clamp(1.3rem,5vw,2.5rem);
+    text-align:center;
+    background:var(--surface);
+    border:1px solid var(--border);
+    position:relative;
+    overflow:hidden;
+    transition:background .5s, box-shadow .5s;
+  }
+  .ring-section.ringing{
+    background:radial-gradient(ellipse at center, rgba(124,92,255,0.25), var(--surface) 70%);
+    box-shadow:0 0 80px -10px var(--accent-glow);
+    animation:ringPulse 1.6s ease-in-out infinite;
+  }
+  .ring-section.snoozing{
+    background:radial-gradient(ellipse at center, rgba(61,220,132,0.14), var(--surface) 70%);
+  }
+  @keyframes ringPulse{
+    0%,100%{box-shadow:0 0 60px -10px var(--accent-glow);}
+    50%{box-shadow:0 0 110px 0px var(--accent-glow);}
+  }
+  .ring-eyebrow{
+    color:var(--text-faint);
+    font-size:0.8rem;
+    font-weight:700;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+  }
+  .ring-time{
+    font-size:clamp(3rem,13vw,5.5rem);
+    font-weight:800;
+    letter-spacing:-0.03em;
+    margin-top:0.4rem;
+    font-variant-numeric:tabular-nums;
+  }
+  .ring-msg{
+    font-size:clamp(1.1rem,3vw,1.4rem);
+    font-weight:700;
+    margin-top:0.5rem;
+    color:var(--text);
+  }
+  .bell-icon{
+    width:3.2rem;height:3.2rem;
+    margin-inline:auto;
+    margin-top:1rem;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    font-size:2.2rem;
+  }
+  .ring-section.ringing .bell-icon{display:flex; animation:bellShake 1s ease-in-out infinite;}
+  @keyframes bellShake{
+    0%,100%{transform:rotate(0);}
+    10%,30%{transform:rotate(-14deg);}
+    20%,40%{transform:rotate(14deg);}
+    50%{transform:rotate(0);}
+  }
+
+  .ring-buttons{
+    margin-top:clamp(1.8rem,5vw,2.5rem);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:1rem;
+  }
+  .btn-awake{
+    padding:0.6rem 1.3rem;
+    border-radius:999px;
+    border:1px solid var(--border-strong);
+    background:var(--surface-2);
+    color:var(--text-faint);
+    font-size:0.82rem;
+    font-weight:600;
+    cursor:pointer;
+    order:2;
+    transition:color .2s, border-color .2s;
+  }
+  .btn-awake:hover{color:var(--text-dim); border-color:var(--text-faint);}
+
+  .btn-snooze{
+    order:1;
+    width:100%;
+    max-width:20rem;
+    padding:clamp(1.1rem,4vw,1.5rem);
+    border-radius:var(--radius-lg);
+    border:none;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:#fff;
+    font-size:clamp(1.2rem,4vw,1.6rem);
+    font-weight:800;
+    cursor:pointer;
+    box-shadow:0 0 0 0 var(--accent-glow), 0 20px 50px -12px var(--accent-glow);
+    animation:snoozeGlow 1.8s ease-in-out infinite;
+    transition:transform .15s;
+    position:relative;
+  }
+  .btn-snooze:hover{transform:translateY(-3px) scale(1.02);}
+  .btn-snooze:active{transform:scale(.97);}
+  @keyframes snoozeGlow{
+    0%,100%{box-shadow:0 0 0 0 rgba(124,92,255,0.5), 0 20px 50px -12px var(--accent-glow);}
+    50%{box-shadow:0 0 0 14px rgba(124,92,255,0), 0 20px 60px -8px var(--accent-glow);}
+  }
+  .btn-snooze small{
+    display:block;
+    font-size:0.72rem;
+    font-weight:600;
+    opacity:0.85;
+    margin-top:0.3rem;
+  }
+
+  .countdown-wrap{
+    display:none;
+    margin-top:1.5rem;
+  }
+  .ring-section.snoozing .countdown-wrap{display:block;}
+  .ring-section.snoozing .ring-buttons{display:none;}
+  .countdown-label{color:var(--green); font-weight:700; font-size:0.95rem;}
+  .countdown-bar{
+    width:100%;
+    max-width:20rem;
+    margin:0.8rem auto 0;
+    height:6px;
+    border-radius:999px;
+    background:var(--surface-2);
+    overflow:hidden;
+  }
+  .countdown-fill{
+    height:100%;
+    width:100%;
+    background:linear-gradient(90deg,var(--green),#2bb96b);
+    transition:width 1s linear;
+  }
+
+  .idle-note{
+    margin-top:1.6rem;
+    color:var(--text-faint);
+    font-size:0.8rem;
+  }
+
+  /* ---------- PAYWALL ---------- */
+  .surge-tag{
+    display:none;
+    justify-content:center;
+    margin-bottom:0.8rem;
+  }
+  .surge-tag.show{display:flex;}
+  .surge-pill{
+    color:var(--red);
+    background:rgba(255,92,92,0.1);
+    border:1px solid rgba(255,92,92,0.35);
+    font-size:0.75rem;
+    font-weight:700;
+    padding:0.35rem 0.8rem;
+    border-radius:999px;
+  }
+
+  .pricing-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:1.1rem;
+    margin-top:clamp(2rem,5vw,2.8rem);
+  }
+  @media(min-width:820px){
+    .pricing-grid{grid-template-columns:repeat(3,1fr); align-items:end;}
+  }
+
+  .plan{
+    position:relative;
+    padding:clamp(1.6rem,4vw,2rem);
+    border-radius:var(--radius-lg);
+    background:var(--surface);
+    border:1px solid var(--border);
+    cursor:pointer;
+    transition:transform .2s, border-color .2s, box-shadow .2s;
+    display:flex;
+    flex-direction:column;
+  }
+  .plan:hover{transform:translateY(-4px); border-color:var(--border-strong);}
+  .plan.featured{
+    background:linear-gradient(180deg,rgba(124,92,255,0.14),var(--surface) 60%);
+    border-color:var(--accent);
+    box-shadow:0 0 0 1px var(--accent) inset, 0 30px 70px -20px var(--accent-glow);
+    transform:scale(1.03);
+  }
+  @media(min-width:820px){
+    .plan.featured{transform:scale(1.06);}
+    .plan.featured:hover{transform:scale(1.06) translateY(-4px);}
+  }
+  .plan-badge{
+    position:absolute;
+    top:-0.7rem;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:0.68rem;
+    font-weight:800;
+    letter-spacing:0.03em;
+    padding:0.3rem 0.7rem;
+    border-radius:999px;
+    white-space:nowrap;
+  }
+  .badge-popular{background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#fff;}
+  .badge-value{background:linear-gradient(135deg,var(--gold),#e0a92f); color:#1a1400;}
+
+  .plan-name{font-weight:700; font-size:1rem; color:var(--text-dim);}
+  .plan-price{
+    font-size:clamp(2rem,6vw,2.6rem);
+    font-weight:800;
+    margin-top:0.5rem;
+    letter-spacing:-0.02em;
+  }
+  .plan-price .was{
+    font-size:1rem;
+    color:var(--text-faint);
+    text-decoration:line-through;
+    font-weight:600;
+    margin-right:0.4rem;
+  }
+  .plan-period{font-size:0.85rem; color:var(--text-faint); font-weight:600;}
+  .plan-desc{
+    color:var(--text-dim);
+    font-size:0.85rem;
+    margin-top:0.8rem;
+    line-height:1.5;
+    flex:1;
+  }
+  .plan-cta{
+    margin-top:1.3rem;
+    padding:0.8rem;
+    border-radius:var(--radius-md);
+    text-align:center;
+    font-weight:700;
+    font-size:0.9rem;
+    background:var(--surface-2);
+    border:1px solid var(--border-strong);
+    transition:background .2s, color .2s;
+  }
+  .plan.featured .plan-cta{
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    border-color:transparent;
+    color:#fff;
+  }
+
+  .trust-row{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:0.6rem 1rem;
+    margin-top:clamp(2rem,5vw,2.8rem);
+  }
+  .trust-item{
+    font-size:0.8rem;
+    color:var(--text-dim);
+    background:var(--surface);
+    border:1px solid var(--border);
+    padding:0.5rem 0.9rem;
+    border-radius:999px;
+    font-weight:600;
+  }
+
+  .testimonial{
+    max-width:32rem;
+    margin:1.8rem auto 0;
+    text-align:center;
+    padding:1.3rem 1.6rem;
+    border-radius:var(--radius-md);
+    background:var(--surface);
+    border:1px solid var(--border);
+    color:var(--text-dim);
+    font-style:italic;
+    font-size:0.92rem;
+    line-height:1.6;
+  }
+  .testimonial cite{
+    display:block;
+    margin-top:0.6rem;
+    font-style:normal;
+    color:var(--text-faint);
+    font-size:0.78rem;
+    font-weight:600;
+  }
+
+  .dismiss-link{
+    display:block;
+    text-align:center;
+    margin-top:1.6rem;
+    font-size:0.68rem;
+    color:var(--text-faint);
+    opacity:0.5;
+    text-decoration:none;
+    background:none;
+    border:none;
+    cursor:pointer;
+    width:100%;
+  }
+  .dismiss-link:hover{opacity:0.8;}
+
+  /* ---------- CHECKOUT ---------- */
+  .checkout{
+    max-width:26rem;
+    margin:2.5rem auto 0;
+    padding:clamp(1.6rem,4vw,2.1rem);
+    display:none;
+  }
+  .checkout.show{display:block; animation:slideIn .4s cubic-bezier(.2,.9,.25,1);}
+  .checkout-title{font-weight:800; font-size:1.15rem;}
+  .checkout-row{
+    display:flex;
+    justify-content:space-between;
+    padding-block:0.7rem;
+    border-bottom:1px solid var(--border);
+    font-size:0.88rem;
+  }
+  .checkout-row:last-of-type{border-bottom:none;}
+  .checkout-row .label{color:var(--text-faint);}
+  .checkout-row .val{font-weight:700;}
+  .card-visual{
+    margin-top:1.2rem;
+    padding:1.1rem 1.2rem;
+    border-radius:var(--radius-md);
+    background:linear-gradient(135deg,#1c1c28,#12121a);
+    border:1px solid var(--border-strong);
+    font-family:monospace;
+    font-size:1rem;
+    letter-spacing:0.08em;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:var(--text-dim);
+  }
+  .pay-btn{
+    width:100%;
+    margin-top:1.3rem;
+    padding:0.95rem;
+    border-radius:var(--radius-md);
+    border:none;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:#fff;
+    font-weight:700;
+    font-size:1rem;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:0.6rem;
+    min-height:3.2rem;
+    transition:filter .2s;
+  }
+  .pay-btn:hover{filter:brightness(1.08);}
+  .spinner{
+    width:1.1rem;height:1.1rem;
+    border-radius:50%;
+    border:2px solid rgba(255,255,255,0.35);
+    border-top-color:#fff;
+    animation:spin .7s linear infinite;
+    display:none;
+  }
+  .pay-btn.loading .spinner{display:inline-block;}
+  .pay-btn.loading .pay-label{display:none;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  .success-state{
+    display:none;
+    text-align:center;
+    padding-top:0.5rem;
+  }
+  .success-state.show{display:block;}
+  .checkmark-burst{
+    width:4rem;height:4rem;
+    margin:0 auto 1rem;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--green),#2bb96b);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.8rem;
+    animation:pop .5s cubic-bezier(.2,.9,.25,1);
+    box-shadow:0 0 40px rgba(61,220,132,0.5);
+  }
+  @keyframes pop{0%{transform:scale(0);} 60%{transform:scale(1.15);} 100%{transform:scale(1);}}
+  .success-title{font-weight:800; font-size:1.15rem;}
+  .success-sub{color:var(--text-dim); font-size:0.85rem; margin-top:0.4rem;}
+
+  .confetti-piece{
+    position:fixed;
+    top:-10px;
+    width:8px;height:14px;
+    z-index:200;
+    pointer-events:none;
+    animation:confettiFall linear forwards;
+  }
+  @keyframes confettiFall{
+    to{transform:translateY(110vh) rotate(540deg); opacity:0.3;}
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    text-align:center;
+    padding:clamp(2.5rem,6vw,3.5rem) 1rem clamp(3rem,7vw,4rem);
+    color:var(--text-faint);
+    font-size:0.8rem;
+    border-top:1px solid var(--border);
+    margin-top:clamp(2rem,5vw,3rem);
+  }
+  footer .legal{
+    max-width:34rem;
+    margin:0.9rem auto 0;
+    line-height:1.7;
+    font-size:0.72rem;
+    opacity:0.7;
+  }
+  footer .studio{
+    margin-top:1.4rem;
+    font-weight:600;
+    color:var(--text-dim);
+  }
+
+  /* ---------- TOAST ---------- */
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom:1.5rem;
+    transform:translate(-50%,120%);
+    background:var(--surface-2);
+    border:1px solid var(--border-strong);
+    color:var(--text);
+    padding:0.8rem 1.3rem;
+    border-radius:999px;
+    font-size:0.85rem;
+    font-weight:600;
+    box-shadow:var(--shadow-soft);
+    z-index:300;
+    transition:transform .4s cubic-bezier(.2,.9,.25,1);
+    white-space:nowrap;
+  }
+  .toast.show{transform:translate(-50%,0);}
+
+  @media(max-width:420px){
+    .wheel{height:8rem;}
+    .wheel-track{padding-block:3rem;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <div class="wordmark" id="wordmark"><span class="dot"></span>SnoozePro™</div>
+    <div class="nav-cta">Sleep Better. Pay More.</div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <p class="tagline">Wake up free. Snooze premium.</p>
+    <div class="badge-row">
+      <span class="pill">✓ No credit card to set an alarm</span>
+      <span class="pill">⚡ Trusted by 2M+ tired people</span>
+    </div>
+
+    <div class="clock-display" id="liveClock">--:--:--</div>
+    <div class="clock-sub" id="liveDate">Loading time…</div>
+
+    <div class="card setup-card">
+      <div class="picker-row">
+        <div class="wheel" id="hourWheel">
+          <div class="wheel-track" id="hourTrack"></div>
+          <div class="wheel-btns">
+            <button class="wheel-btn" aria-label="hour up" data-wheel="hour" data-dir="-1">▲</button>
+            <div class="wheel-mid-tap"></div>
+            <button class="wheel-btn" aria-label="hour down" data-wheel="hour" data-dir="1">▼</button>
+          </div>
+        </div>
+        <div class="colon">:</div>
+        <div class="wheel" id="minWheel">
+          <div class="wheel-track" id="minTrack"></div>
+          <div class="wheel-btns">
+            <button class="wheel-btn" aria-label="minute up" data-wheel="min" data-dir="-1">▲</button>
+            <div class="wheel-mid-tap"></div>
+            <button class="wheel-btn" aria-label="minute down" data-wheel="min" data-dir="1">▼</button>
+          </div>
+        </div>
+        <div class="ampm-toggle">
+          <button class="ampm-btn active" id="amBtn">AM</button>
+          <button class="ampm-btn" id="pmBtn">PM</button>
+        </div>
+      </div>
+
+      <button class="save-btn" id="saveAlarmBtn">Save Alarm</button>
+      <p class="free-note">Setting alarms: FREE forever ✓</p>
+    </div>
+
+    <div class="alarms-list" id="alarmsList"></div>
+
+    <button class="demo-trigger" id="triggerDemoBtn">▶ Trigger Demo Alarm</button>
+  </div>
+</section>
+
+<!-- ================= RINGING ================= -->
+<section id="ringingSection">
+  <div class="wrap">
+    <div class="ring-section" id="ringCard">
+      <div class="ring-eyebrow" id="ringEyebrow">Alarm idle</div>
+      <div class="ring-time" id="ringTime">--:--</div>
+      <div class="ring-msg" id="ringMsg">Set an alarm above, or trigger the demo.</div>
+      <div class="bell-icon">🔔</div>
+
+      <div class="ring-buttons" id="ringButtons">
+        <button class="btn-snooze" id="snoozeBtn">
+          SNOOZE 😴
+          <small id="snoozePriceLabel">from $199</small>
+        </button>
+        <button class="btn-awake" id="awakeBtn">I'M AWAKE</button>
+      </div>
+
+      <div class="countdown-wrap" id="countdownWrap">
+        <div class="countdown-label" id="countdownLabel">Premium sleep in progress — 5:00</div>
+        <div class="countdown-bar"><div class="countdown-fill" id="countdownFill"></div></div>
+      </div>
+
+      <p class="idle-note" id="idleNote">This section updates live — no page reload, ever.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAYWALL ================= -->
+<section id="paywallSection">
+  <div class="wrap">
+    <h2 class="section-title">Unlock Snooze™</h2>
+    <p class="section-sub">Because 5 more minutes shouldn't be free.</p>
+
+    <div class="surge-tag" id="surgeTag">
+      <span class="surge-pill">⚠ surge pricing: high demand for sleep</span>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="plan" data-plan="single" data-price="199">
+        <div class="plan-name">Single Snooze</div>
+        <div class="plan-price"><span id="singlePriceWas" class="was" style="display:none;"></span>$<span id="singlePrice">199</span></div>
+        <div class="plan-period">one snooze</div>
+        <div class="plan-desc">One snooze. One time. No regrets (some regrets).</div>
+        <div class="plan-cta">Select</div>
+      </div>
+
+      <div class="plan featured" data-plan="annual" data-price="499">
+        <div class="plan-badge badge-popular">MOST POPULAR · SAVE 96%</div>
+        <div class="plan-name">Snooze Annual</div>
+        <div class="plan-price">$499</div>
+        <div class="plan-period">per year</div>
+        <div class="plan-desc">Unlimited snoozes. Sleep like royalty. Cancel anytime*.</div>
+        <div class="plan-cta">Select</div>
+      </div>
+
+      <div class="plan" data-plan="lifetime" data-price="9999">
+        <div class="plan-badge badge-value">BEST VALUE</div>
+        <div class="plan-name">Snooze Lifetime</div>
+        <div class="plan-price">$9,999</div>
+        <div class="plan-period">one-time</div>
+        <div class="plan-desc">For generational sleepers. Pass it down to your kids.</div>
+        <div class="plan-cta">Select</div>
+      </div>
+    </div>
+
+    <div class="trust-row">
+      <span class="trust-item">🔒 Secure checkout</span>
+      <span class="trust-item">4.9★ (2M sleepy reviews)</span>
+      <span class="trust-item">💤 24/7 snooze support</span>
+    </div>
+
+    <blockquote class="testimonial">
+      "I've spent my rent money on snoozes. Worth it."
+      <cite>— Verified Sleeper</cite>
+    </blockquote>
+
+    <button class="dismiss-link" id="dismissBtn">no thanks, I'll wake up</button>
+  </div>
+</section>
+
+<!-- ================= CHECKOUT ================= -->
+<section id="checkoutSection">
+  <div class="wrap">
+    <div class="card checkout" id="checkoutCard">
+      <div id="checkoutForm">
+        <div class="checkout-title">Order Summary</div>
+        <div class="checkout-row"><span class="label">Plan</span><span class="val" id="ckPlan">Single Snooze</span></div>
+        <div class="checkout-row"><span class="label">Price</span><span class="val" id="ckPrice">$199</span></div>
+        <div class="checkout-row"><span class="label">Sleep tax</span><span class="val">$0.00</span></div>
+        <div class="card-visual"><span>•••• •••• •••• 4242</span><span>VISA</span></div>
+        <button class="pay-btn" id="payBtn">
+          <span class="spinner"></span>
+          <span class="pay-label" id="payLabel">Pay $199</span>
+        </button>
+      </div>
+      <div class="success-state" id="successState">
+        <div class="checkmark-burst">✓</div>
+        <div class="success-title">Payment successful 🎉</div>
+        <div class="success-sub">Enjoy your 5 minutes.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>SnoozePro™ — Sleep responsibly.</div>
+    <p class="legal">
+      SnoozePro™ is not responsible for missed flights, missed meetings, or missed opportunities caused by the responsible use of our snooze product. Cancel anytime* (*you won't). All prices subject to surge pricing based on demand for sleep. Void where consciousness is required.
+    </p>
+    <div class="studio">Another satisfied product by [Studio Name]</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- LIVE CLOCK ---------- */
+  const liveClock = document.getElementById('liveClock');
+  const liveDate = document.getElementById('liveDate');
+  function pad(n){return n.toString().padStart(2,'0');}
+  function tickClock(){
+    const now = new Date();
+    let h = now.getHours();
+    const ampm = h >= 12 ? 'PM' : 'AM';
+    h = h % 12; if(h === 0) h = 12;
+    liveClock.textContent = `${pad(h)}:${pad(now.getMinutes())}:${pad(now.getSeconds())} ${ampm}`;
+    liveDate.textContent = now.toLocaleDateString(undefined,{weekday:'long', month:'long', day:'numeric'});
+  }
+  tickClock();
+  setInterval(tickClock, 1000);
+
+  /* ---------- TOAST ---------- */
+  const toastEl = document.getElementById('toast');
+  let toastTimer;
+  function showToast(msg, ms=2200){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=> toastEl.classList.remove('show'), ms);
+  }
+
+  /* ---------- TIME WHEELS ---------- */
+  const hours = Array.from({length:12}, (_,i)=> i+1); // 1-12
+  const mins = Array.from({length:60}, (_,i)=> i);
+  let state = { hour: 7, min: 0, ampm: 'AM' };
+
+  function buildWheel(track, values, formatter){
+    track.innerHTML = '';
+    values.forEach(v=>{
+      const el = document.createElement('div');
+      el.className = 'wheel-item';
+      el.textContent = formatter(v);
+      el.dataset.value = v;
+      track.appendChild(el);
+    });
+  }
+  buildWheel(document.getElementById('hourTrack'), hours, v=>pad(v));
+  buildWheel(document.getElementById('minTrack'), mins, v=>pad(v));
+
+  function renderWheel(kind){
+    const track = document.getElementById(kind === 'hour' ? 'hourTrack' : 'minTrack');
+    const items = track.querySelectorAll('.wheel-item');
+    const values = kind === 'hour' ? hours : mins;
+    const idx = values.indexOf(state[kind]);
+    const itemH = 32; // px, matches .wheel-item height
+    track.style.transform = `translateY(${ -idx * itemH }px)`;
+    items.forEach((it,i)=> it.classList.toggle('active', i === idx));
+  }
+
+  function stepWheel(kind, dir){
+    const values = kind === 'hour' ? hours : mins;
+    let idx = values.indexOf(state[kind]);
+    idx = (idx + dir + values.length) % values.length;
+    state[kind] = values[idx];
+    renderWheel(kind);
+  }
+
+  document.querySelectorAll('.wheel-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      stepWheel(btn.dataset.wheel, parseInt(btn.dataset.dir,10));
+    });
+  });
+
+  // drag / swipe support on wheels
+  function enableDrag(wheelEl, kind){
+    let startY = 0, dragging = false, accum = 0;
+    const threshold = 28;
+    function start(y){ dragging = true; startY = y; accum = 0; }
+    function move(y){
+      if(!dragging) return;
+      const delta = y - startY;
+      accum += delta;
+      startY = y;
+      while(accum > threshold){ stepWheel(kind, -1); accum -= threshold; }
+      while(accum < -threshold){ stepWheel(kind, 1); accum += threshold; }
+    }
+    function end(){ dragging = false; }
+    wheelEl.addEventListener('mousedown', e=> start(e.clientY));
+    window.addEventListener('mousemove', e=> move(e.clientY));
+    window.addEventListener('mouseup', end);
+    wheelEl.addEventListener('touchstart', e=> start(e.touches[0].clientY), {passive:true});
+    wheelEl.addEventListener('touchmove', e=> move(e.touches[0].clientY), {passive:true});
+    wheelEl.addEventListener('touchend', end);
+    wheelEl.addEventListener('wheel', e=>{
+      e.preventDefault();
+      stepWheel(kind, e.deltaY > 0 ? 1 : -1);
+    }, {passive:false});
+  }
+  enableDrag(document.getElementById('hourWheel'), 'hour');
+  enableDrag(document.getElementById('minWheel'), 'min');
+
+  renderWheel('hour');
+  renderWheel('min');
+
+  const amBtn = document.getElementById('amBtn');
+  const pmBtn = document.getElementById('pmBtn');
+  amBtn.addEventListener('click', ()=>{ state.ampm='AM'; amBtn.classList.add('active'); pmBtn.classList.remove('active'); });
+  pmBtn.addEventListener('click', ()=>{ state.ampm='PM'; pmBtn.classList.add('active'); amBtn.classList.remove('active'); });
+
+  /* ---------- ALARMS LIST ---------- */
+  const alarmsList = document.getElementById('alarmsList');
+  const saveBtn = document.getElementById('saveAlarmBtn');
+  let alarms = [];
+
+  saveBtn.addEventListener('click', ()=>{
+    const timeStr = `${pad(state.hour)}:${pad(state.min)} ${state.ampm}`;
+    alarms.push({ time: timeStr, on: true, id: Date.now() });
+    renderAlarms();
+
+    saveBtn.textContent = 'Saved ✓';
+    saveBtn.classList.add('success');
+    setTimeout(()=>{
+      saveBtn.textContent = 'Save Alarm';
+      saveBtn.classList.remove('success');
+    }, 1300);
+
+    lastAlarmTime = { hour: state.hour, min: state.min, ampm: state.ampm };
+    updateRingIdleDisplay();
+  });
+
+  function renderAlarms(){
+    alarmsList.innerHTML = '';
+    alarms.forEach(a=>{
+      const row = document.createElement('div');
+      row.className = 'alarm-row';
+      row.innerHTML = `
+        <div>
+          <div class="alarm-time">${a.time}</div>
+          <div class="alarm-label">Everyday</div>
+        </div>
+      `;
+      const sw = document.createElement('div');
+      sw.className = 'switch' + (a.on ? ' on' : '');
+      sw.innerHTML = '<div class="switch-knob"></div>';
+      sw.addEventListener('click', ()=>{
+        a.on = !a.on;
+        sw.classList.toggle('on', a.on);
+      });
+      row.appendChild(sw);
+      alarmsList.appendChild(row);
+    });
+  }
+
+  /* ---------- RINGING / SNOOZE / PAYWALL FLOW ---------- */
+  const ringCard = document.getElementById('ringCard');
+  const ringEyebrow = document.getElementById('ringEyebrow');
+  const ringTime = document.getElementById('ringTime');
+  const ringMsg = document.getElementById('ringMsg');
+  const ringButtons = document.getElementById('ringButtons');
+  const countdownWrap = document.getElementById('countdownWrap');
+  const countdownLabel = document.getElementById('countdownLabel');
+  const countdownFill = document.getElementById('countdownFill');
+  const idleNote = document.getElementById('idleNote');
+  const snoozePriceLabel = document.getElementById('snoozePriceLabel');
+
+  let lastAlarmTime = { hour: 7, min: 0, ampm: 'AM' };
+  let snoozeRound = 0; // escalation counter
+  const priceSteps = [199, 299, 499];
+  let currentSinglePrice = priceSteps[0];
+  let countdownTimer = null;
+
+  function currentPriceForRound(){
+    return priceSteps[Math.min(snoozeRound, priceSteps.length - 1)];
+  }
+
+  function updateRingIdleDisplay(){
+    ringTime.textContent = `${pad(lastAlarmTime.hour)}:${pad(lastAlarmTime.min)} ${lastAlarmTime.ampm}`;
+  }
+  updateRingIdleDisplay();
+
+  function setIdleState(){
+    ringCard.classList.remove('ringing','snoozing');
+    ringEyebrow.textContent = 'Alarm idle';
+    ringMsg.textContent = 'Set an alarm above, or trigger the demo.';
+    ringButtons.style.display = 'flex';
+    countdownWrap.style.display = 'none';
+    idleNote.style.display = 'block';
+  }
+
+  function setRingingState(){
+    ringCard.classList.add('ringing');
+    ringCard.classList.remove('snoozing');
+    ringEyebrow.textContent = 'Alarm ringing';
+    ringMsg.textContent = 'Wake up, champion';
+    ringButtons.style.display = 'flex';
+    countdownWrap.style.display = 'none';
+    idleNote.style.display = 'none';
+    snoozePriceLabel.textContent = `from $${currentPriceForRound()}`;
+    ringCard.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+
+  function triggerDemoAlarm(){
+    setRingingState();
+  }
+  document.getElementById('triggerDemoBtn').addEventListener('click', triggerDemoAlarm);
+
+  document.getElementById('awakeBtn').addEventListener('click', ()=>{
+    clearInterval(countdownTimer);
+    setIdleState();
+    showToast('Wow. An overachiever.');
+    snoozeRound = 0;
+  });
+
+  document.getElementById('snoozeBtn').addEventListener('click', ()=>{
+    document.getElementById('paywallSection').scrollIntoView({behavior:'smooth', block:'start'});
+    updatePaywallPrices();
+  });
+
+  /* ---------- PAYWALL ---------- */
+  const surgeTag = document.getElementById('surgeTag');
+  const singlePriceEl = document.getElementById('singlePrice');
+  const singlePriceWasEl = document.getElementById('singlePriceWas');
+
+  function updatePaywallPrices(){
+    const price = currentPriceForRound();
+    currentSinglePrice = price;
+    singlePriceEl.textContent = price;
+    if(snoozeRound > 0){
+      surgeTag.classList.add('show');
+      singlePriceWasEl.style.display = 'inline';
+      singlePriceWasEl.textContent = `$${priceSteps[0]}`;
+    } else {
+      surgeTag.classList.remove('show');
+      singlePriceWasEl.style.display = 'none';
+    }
+    document.querySelector('.plan[data-plan="single"]').dataset.price = price;
+  }
+
+  document.getElementById('dismissBtn').addEventListener('click', ()=>{
+    document.getElementById('ringingSection').scrollIntoView({behavior:'smooth', block:'center'});
+    showToast('Brave choice.');
+  });
+
+  /* ---------- CHECKOUT ---------- */
+  const checkoutSection = document.getElementById('checkoutSection');
+  const checkoutCard = document.getElementById('checkoutCard');
+  const checkoutForm = document.getElementById('checkoutForm');
+  const successState = document.getElementById('successState');
+  const ckPlan = document.getElementById('ckPlan');
+  const ckPrice = document.getElementById('ckPrice');
+  const payBtn = document.getElementById('payBtn');
+  const payLabel = document.getElementById('payLabel');
+
+  const planNames = { single: 'Single Snooze', annual: 'Snooze Annual', lifetime: 'Snooze Lifetime' };
+  let selectedPlan = null;
+
+  document.querySelectorAll('.plan').forEach(planEl=>{
+    planEl.addEventListener('click', ()=>{
+      const key = planEl.dataset.plan;
+      const price = key === 'single' ? currentSinglePrice : parseInt(planEl.dataset.price, 10);
+      selectedPlan = { key, price };
+      ckPlan.textContent = planNames[key];
+      ckPrice.textContent = `$${price.toLocaleString()}`;
+      payLabel.textContent = `Pay $${price.toLocaleString()}`;
+
+      checkoutForm.style.display = 'block';
+      successState.classList.remove('show');
+      checkoutCard.classList.add('show');
+      setTimeout(()=> checkoutSection.scrollIntoView({behavior:'smooth', block:'center'}), 120);
+    });
+  });
+
+  payBtn.addEventListener('click', ()=>{
+    if(payBtn.classList.contains('loading')) return;
+    payBtn.classList.add('loading');
+    setTimeout(()=>{
+      payBtn.classList.remove('loading');
+      checkoutForm.style.display = 'none';
+      successState.classList.add('show');
+      burstConfetti();
+
+      setTimeout(()=>{
+        checkoutCard.classList.remove('show');
+        document.getElementById('ringingSection').scrollIntoView({behavior:'smooth', block:'center'});
+        startSnoozingCountdown();
+      }, 1600);
+    }, 1500);
+  });
+
+  function burstConfetti(){
+    const colors = ['#7c5cff','#5b8cff','#3ddc84','#ffcf5c','#ff5c5c'];
+    for(let i=0;i<40;i++){
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      piece.style.left = Math.random()*100 + 'vw';
+      piece.style.background = colors[Math.floor(Math.random()*colors.length)];
+      piece.style.animationDuration = (1.6 + Math.random()*1.2) + 's';
+      piece.style.opacity = String(0.7 + Math.random()*0.3);
+      document.body.appendChild(piece);
+      setTimeout(()=> piece.remove(), 3200);
+    }
+  }
+
+  /* ---------- SNOOZE COUNTDOWN (10 real seconds = "5:00") ---------- */
+  function startSnoozingCountdown(){
+    ringCard.classList.remove('ringing');
+    ringCard.classList.add('snoozing');
+    ringEyebrow.textContent = 'Snoozing';
+    ringMsg.textContent = 'Cozy mode activated';
+    ringButtons.style.display = 'none';
+    countdownWrap.style.display = 'block';
+    idleNote.style.display = 'none';
+
+    let secondsLeft = 10;
+    const totalFakeSeconds = 300; // "5:00"
+    updateCountdownDisplay(secondsLeft);
+
+    clearInterval(countdownTimer);
+    countdownTimer = setInterval(()=>{
+      secondsLeft -= 1;
+      updateCountdownDisplay(secondsLeft);
+      if(secondsLeft <= 0){
+        clearInterval(countdownTimer);
+        snoozeRound += 1;
+        setTimeout(()=>{
+          setRingingState();
+        }, 300);
+      }
+    }, 1000);
+
+    function updateCountdownDisplay(sLeft){
+      const fakeSecondsLeft = Math.max(0, Math.round((sLeft/10) * totalFakeSeconds));
+      const m = Math.floor(fakeSecondsLeft/60);
+      const s = fakeSecondsLeft % 60;
+      countdownLabel.textContent = `Premium sleep in progress — ${m}:${pad(s)}`;
+      countdownFill.style.width = `${(sLeft/10)*100}%`;
+    }
+  }
+
+  /* ---------- RESET DEMO (triple-tap wordmark) ---------- */
+  const wordmark = document.getElementById('wordmark');
+  let tapCount = 0, tapTimer = null;
+  wordmark.addEventListener('click', ()=>{
+    tapCount++;
+    clearTimeout(tapTimer);
+    tapTimer = setTimeout(()=> tapCount = 0, 600);
+    if(tapCount >= 3){
+      tapCount = 0;
+      resetDemo();
+    }
+  });
+
+  function resetDemo(){
+    clearInterval(countdownTimer);
+    alarms = [];
+    renderAlarms();
+    snoozeRound = 0;
+    currentSinglePrice = priceSteps[0];
+    updatePaywallPrices();
+    checkoutCard.classList.remove('show');
+    checkoutForm.style.display = 'block';
+    successState.classList.remove('show');
+    setIdleState();
+    window.scrollTo({top:0, behavior:'smooth'});
+    showToast('Demo reset ✓');
+  }
+
+  /* init */
+  setIdleState();
+  updatePaywallPrices();
+})();
+</script>
+</body>
+</html>
