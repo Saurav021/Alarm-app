@@ -244,31 +244,24 @@
   .test-alarm-row{
     display:flex;
     align-items:center;
-    justify-content:space-between;
-    gap:0.8rem;
+    justify-content:center;
+    width:100%;
+    gap:0.5rem;
     padding:0.75rem 0.9rem;
     border-radius:var(--radius-md);
     background:var(--surface-2);
     border:1px dashed var(--border-strong);
     margin-bottom:1rem;
     cursor:pointer;
-    transition:border-color .2s, background .2s;
+    transition:border-color .2s, background .2s, transform .15s;
   }
-  .test-alarm-row:hover{border-color:var(--accent);}
+  .test-alarm-row:hover{border-color:var(--accent); background:rgba(124,92,255,0.08);}
+  .test-alarm-row:active{transform:scale(.98);}
   .test-alarm-text{
-    font-size:0.78rem;
+    font-size:0.8rem;
     font-weight:600;
     color:var(--text-dim);
-    line-height:1.35;
-    text-align:left;
-  }
-  .test-alarm-text em{
-    display:block;
-    font-style:normal;
-    color:var(--text-faint);
-    font-weight:500;
-    font-size:0.7rem;
-    margin-top:0.15rem;
+    text-align:center;
   }
 
   .save-btn{
@@ -982,10 +975,9 @@
         </div>
       </div>
 
-      <div class="test-alarm-row" id="testAlarmRow">
-        <span class="test-alarm-text">⏱ Add a 1-minute test alarm<em>to test the functionality</em></span>
-        <div class="switch" id="testAlarmSwitch"><div class="switch-knob"></div></div>
-      </div>
+      <button type="button" class="test-alarm-row" id="testAlarmBtn">
+        <span class="test-alarm-text">⏱ Add alarm for next 1 min to test this app</span>
+      </button>
 
       <button class="save-btn" id="saveAlarmBtn">Save Alarm</button>
       <p class="free-note">Setting alarms: FREE forever ✓</p>
@@ -1246,14 +1238,6 @@
   amBtn.addEventListener('click', ()=>{ state.ampm='AM'; amBtn.classList.add('active'); pmBtn.classList.remove('active'); });
   pmBtn.addEventListener('click', ()=>{ state.ampm='PM'; pmBtn.classList.add('active'); amBtn.classList.remove('active'); });
 
-  /* ---------- TEST ALARM TOGGLE (1-minute real-time test) ---------- */
-  const testAlarmSwitch = document.getElementById('testAlarmSwitch');
-  let testAlarmOn = false;
-  testAlarmSwitch.addEventListener('click', ()=>{
-    testAlarmOn = !testAlarmOn;
-    testAlarmSwitch.classList.toggle('on', testAlarmOn);
-  });
-
   /* ---------- ALARMS LIST ---------- */
   const alarmsList = document.getElementById('alarmsList');
   const saveBtn = document.getElementById('saveAlarmBtn');
@@ -1265,17 +1249,6 @@
     alarms.push({ time: timeStr, on: true, id: Date.now(), label:'Everyday' });
     lastAlarmTime = { hour: state.hour, min: state.min, ampm: state.ampm };
     updateRingIdleDisplay();
-
-    if(testAlarmOn){
-      alarms.push({ time:'Test alarm', on:true, id: Date.now()+1, label:'Rings in 1 minute ⏱' });
-      clearTimeout(testAlarmTimer);
-      testAlarmTimer = setTimeout(()=>{
-        showToast('⏰ Test alarm firing!');
-        setRingingState();
-      }, 60000);
-      testAlarmOn = false;
-      testAlarmSwitch.classList.remove('on');
-    }
     renderAlarms();
 
     saveBtn.textContent = 'Saved ✓';
@@ -1284,6 +1257,20 @@
       saveBtn.textContent = 'Save Alarm';
       saveBtn.classList.remove('success');
     }, 1300);
+  });
+
+  /* ---------- 1-MINUTE TEST ALARM (fires for real, 60s later) ---------- */
+  const testAlarmBtn = document.getElementById('testAlarmBtn');
+  testAlarmBtn.addEventListener('click', ()=>{
+    alarms.push({ time:'Test alarm', on:true, id: Date.now(), label:'Rings in 1 minute ⏱' });
+    renderAlarms();
+    showToast('Test alarm set — rings in 1 minute ⏱');
+
+    clearTimeout(testAlarmTimer);
+    testAlarmTimer = setTimeout(()=>{
+      showToast('⏰ Test alarm firing!');
+      setRingingState();
+    }, 60000);
   });
 
   function renderAlarms(){
@@ -1577,8 +1564,6 @@
     closeModal();
     showStep('pricing');
     ratingStars.forEach(s=> s.classList.remove('filled'));
-    testAlarmOn = false;
-    testAlarmSwitch.classList.remove('on');
     setIdleState();
     window.scrollTo({top:0, behavior:'smooth'});
     showToast('Demo reset ✓');
