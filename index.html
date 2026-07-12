@@ -93,6 +93,7 @@
     background:var(--surface-2);
     border:1px solid var(--border-strong);
     color:var(--text-dim);
+    white-space:nowrap;
   }
 
   /* ---------- HERO ---------- */
@@ -239,6 +240,37 @@
     color:#fff;
   }
 
+  /* ---------- TEST ALARM TOGGLE ---------- */
+  .test-alarm-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:0.8rem;
+    padding:0.75rem 0.9rem;
+    border-radius:var(--radius-md);
+    background:var(--surface-2);
+    border:1px dashed var(--border-strong);
+    margin-bottom:1rem;
+    cursor:pointer;
+    transition:border-color .2s, background .2s;
+  }
+  .test-alarm-row:hover{border-color:var(--accent);}
+  .test-alarm-text{
+    font-size:0.78rem;
+    font-weight:600;
+    color:var(--text-dim);
+    line-height:1.35;
+    text-align:left;
+  }
+  .test-alarm-text em{
+    display:block;
+    font-style:normal;
+    color:var(--text-faint);
+    font-weight:500;
+    font-size:0.7rem;
+    margin-top:0.15rem;
+  }
+
   .save-btn{
     width:100%;
     padding:0.95rem;
@@ -328,20 +360,6 @@
   /* ---------- SECTION generic ---------- */
   section{
     padding-block:clamp(2.5rem,6vw,4.5rem);
-  }
-  .section-title{
-    text-align:center;
-    font-size:clamp(1.6rem,5vw,2.6rem);
-    font-weight:800;
-    letter-spacing:-0.02em;
-  }
-  .section-sub{
-    text-align:center;
-    color:var(--text-dim);
-    font-size:clamp(0.9rem,2.2vw,1.05rem);
-    margin-top:0.6rem;
-    max-width:32rem;
-    margin-inline:auto;
   }
 
   /* ---------- RINGING SECTION ---------- */
@@ -450,6 +468,11 @@
     0%,100%{box-shadow:0 0 0 0 rgba(124,92,255,0.5), 0 20px 50px -12px var(--accent-glow);}
     50%{box-shadow:0 0 0 14px rgba(124,92,255,0), 0 20px 60px -8px var(--accent-glow);}
   }
+  .btn-snooze .lock-icon{
+    font-size:0.85em;
+    margin-right:0.35rem;
+    vertical-align:2%;
+  }
   .btn-snooze small{
     display:block;
     font-size:0.72rem;
@@ -487,102 +510,184 @@
     font-size:0.8rem;
   }
 
-  /* ---------- PAYWALL ---------- */
+  /* ---------- MODAL (pricing / checkout / success / rating) ---------- */
+  .modal-overlay{
+    position:fixed;
+    inset:0;
+    z-index:350;
+    background:rgba(4,4,8,0.72);
+    backdrop-filter:blur(6px);
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .3s ease;
+    padding:0;
+  }
+  .modal-overlay.show{opacity:1; pointer-events:auto;}
+  @media(min-width:640px){
+    .modal-overlay{align-items:center; padding:1.5rem;}
+  }
+
+  .modal-sheet{
+    width:100%;
+    max-width:28rem;
+    max-height:92vh;
+    overflow-y:auto;
+    background:linear-gradient(180deg,var(--surface),var(--bg-2));
+    border:1px solid var(--border-strong);
+    border-radius:1.5rem 1.5rem 0 0;
+    box-shadow:0 -20px 60px -10px rgba(0,0,0,0.6);
+    padding:1.4rem clamp(1.1rem,4vw,1.6rem) 1.6rem;
+    position:relative;
+    transform:translateY(100%);
+    transition:transform .35s cubic-bezier(.2,.9,.25,1);
+  }
+  .modal-overlay.show .modal-sheet{transform:translateY(0);}
+  @media(min-width:640px){
+    .modal-sheet{border-radius:1.5rem; transform:translateY(12px) scale(.97); opacity:0;}
+    .modal-overlay.show .modal-sheet{transform:translateY(0) scale(1); opacity:1;}
+  }
+  .modal-sheet::before{
+    content:'';
+    display:block;
+    width:2.6rem;
+    height:0.28rem;
+    border-radius:999px;
+    background:var(--border-strong);
+    margin:0 auto 0.9rem;
+  }
+  @media(min-width:640px){ .modal-sheet::before{display:none;} }
+
+  .modal-close{
+    position:absolute;
+    top:0.9rem;
+    right:0.9rem;
+    width:2rem;
+    height:2rem;
+    border-radius:50%;
+    border:1px solid var(--border-strong);
+    background:var(--surface-2);
+    color:var(--text-dim);
+    font-size:0.9rem;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:2;
+  }
+  .modal-close:hover{color:var(--text);}
+
+  .modal-title{
+    text-align:center;
+    font-size:clamp(1.25rem,4.5vw,1.6rem);
+    font-weight:800;
+    letter-spacing:-0.02em;
+    margin-top:0.2rem;
+  }
+  .modal-sub{
+    text-align:center;
+    color:var(--text-dim);
+    font-size:clamp(0.8rem,2vw,0.9rem);
+    margin-top:0.3rem;
+  }
+
   .surge-tag{
     display:none;
     justify-content:center;
-    margin-bottom:0.8rem;
+    margin-top:0.7rem;
   }
   .surge-tag.show{display:flex;}
   .surge-pill{
     color:var(--red);
     background:rgba(255,92,92,0.1);
     border:1px solid rgba(255,92,92,0.35);
-    font-size:0.75rem;
+    font-size:0.68rem;
     font-weight:700;
-    padding:0.35rem 0.8rem;
+    padding:0.3rem 0.7rem;
     border-radius:999px;
   }
 
-  .pricing-grid{
-    display:grid;
-    grid-template-columns:1fr;
-    gap:1.1rem;
-    margin-top:clamp(2rem,5vw,2.8rem);
+  /* swipeable plan carousel — horizontal only, no vertical page scroll needed */
+  .plan-carousel{
+    margin-top:1rem;
+    overflow:hidden;
+    border-radius:var(--radius-lg);
   }
-  @media(min-width:820px){
-    .pricing-grid{grid-template-columns:repeat(3,1fr); align-items:end;}
+  .plan-track{
+    display:flex;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    gap:0.8rem;
   }
-
+  .plan-track::-webkit-scrollbar{display:none;}
   .plan{
     position:relative;
-    padding:clamp(1.6rem,4vw,2rem);
+    flex:0 0 100%;
+    scroll-snap-align:center;
+    padding:clamp(1.2rem,4vw,1.5rem);
     border-radius:var(--radius-lg);
     background:var(--surface);
     border:1px solid var(--border);
     cursor:pointer;
-    transition:transform .2s, border-color .2s, box-shadow .2s;
+    transition:border-color .2s, box-shadow .2s;
     display:flex;
     flex-direction:column;
+    min-height:0;
   }
-  .plan:hover{transform:translateY(-4px); border-color:var(--border-strong);}
   .plan.featured{
-    background:linear-gradient(180deg,rgba(124,92,255,0.14),var(--surface) 60%);
+    background:linear-gradient(180deg,rgba(124,92,255,0.16),var(--surface) 65%);
     border-color:var(--accent);
-    box-shadow:0 0 0 1px var(--accent) inset, 0 30px 70px -20px var(--accent-glow);
-    transform:scale(1.03);
-  }
-  @media(min-width:820px){
-    .plan.featured{transform:scale(1.06);}
-    .plan.featured:hover{transform:scale(1.06) translateY(-4px);}
+    box-shadow:0 0 0 1px var(--accent) inset, 0 20px 50px -18px var(--accent-glow);
   }
   .plan-badge{
     position:absolute;
-    top:-0.7rem;
+    top:-0.6rem;
     left:50%;
     transform:translateX(-50%);
-    font-size:0.68rem;
+    font-size:0.62rem;
     font-weight:800;
     letter-spacing:0.03em;
-    padding:0.3rem 0.7rem;
+    padding:0.28rem 0.6rem;
     border-radius:999px;
     white-space:nowrap;
   }
   .badge-popular{background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#fff;}
   .badge-value{background:linear-gradient(135deg,var(--gold),#e0a92f); color:#1a1400;}
 
-  .plan-name{font-weight:700; font-size:1rem; color:var(--text-dim);}
+  .plan-name{font-weight:700; font-size:0.9rem; color:var(--text-dim);}
   .plan-price{
-    font-size:clamp(2rem,6vw,2.6rem);
+    font-size:clamp(1.8rem,7vw,2.3rem);
     font-weight:800;
-    margin-top:0.5rem;
+    margin-top:0.35rem;
     letter-spacing:-0.02em;
   }
   .plan-price .was{
-    font-size:1rem;
+    font-size:0.9rem;
     color:var(--text-faint);
     text-decoration:line-through;
     font-weight:600;
-    margin-right:0.4rem;
+    margin-right:0.35rem;
   }
-  .plan-period{font-size:0.85rem; color:var(--text-faint); font-weight:600;}
+  .plan-period{font-size:0.78rem; color:var(--text-faint); font-weight:600;}
   .plan-desc{
     color:var(--text-dim);
-    font-size:0.85rem;
-    margin-top:0.8rem;
-    line-height:1.5;
-    flex:1;
+    font-size:0.78rem;
+    margin-top:0.6rem;
+    line-height:1.45;
   }
   .plan-cta{
-    margin-top:1.3rem;
-    padding:0.8rem;
+    margin-top:0.9rem;
+    padding:0.7rem;
     border-radius:var(--radius-md);
     text-align:center;
     font-weight:700;
-    font-size:0.9rem;
+    font-size:0.85rem;
     background:var(--surface-2);
     border:1px solid var(--border-strong);
-    transition:background .2s, color .2s;
   }
   .plan.featured .plan-cta{
     background:linear-gradient(135deg,var(--accent),var(--accent-2));
@@ -590,50 +695,42 @@
     color:#fff;
   }
 
+  .carousel-dots{
+    display:flex;
+    justify-content:center;
+    gap:0.4rem;
+    margin-top:0.8rem;
+  }
+  .dot-ind{
+    width:0.4rem;height:0.4rem;
+    border-radius:50%;
+    background:var(--border-strong);
+    transition:background .2s, transform .2s;
+  }
+  .dot-ind.active{background:var(--accent); transform:scale(1.3);}
+
   .trust-row{
     display:flex;
     flex-wrap:wrap;
     justify-content:center;
-    gap:0.6rem 1rem;
-    margin-top:clamp(2rem,5vw,2.8rem);
+    gap:0.4rem;
+    margin-top:0.9rem;
   }
   .trust-item{
-    font-size:0.8rem;
+    font-size:0.68rem;
     color:var(--text-dim);
     background:var(--surface);
     border:1px solid var(--border);
-    padding:0.5rem 0.9rem;
+    padding:0.35rem 0.6rem;
     border-radius:999px;
-    font-weight:600;
-  }
-
-  .testimonial{
-    max-width:32rem;
-    margin:1.8rem auto 0;
-    text-align:center;
-    padding:1.3rem 1.6rem;
-    border-radius:var(--radius-md);
-    background:var(--surface);
-    border:1px solid var(--border);
-    color:var(--text-dim);
-    font-style:italic;
-    font-size:0.92rem;
-    line-height:1.6;
-  }
-  .testimonial cite{
-    display:block;
-    margin-top:0.6rem;
-    font-style:normal;
-    color:var(--text-faint);
-    font-size:0.78rem;
     font-weight:600;
   }
 
   .dismiss-link{
     display:block;
     text-align:center;
-    margin-top:1.6rem;
-    font-size:0.68rem;
+    margin-top:1rem;
+    font-size:0.66rem;
     color:var(--text-faint);
     opacity:0.5;
     text-decoration:none;
@@ -644,33 +741,26 @@
   }
   .dismiss-link:hover{opacity:0.8;}
 
-  /* ---------- CHECKOUT ---------- */
-  .checkout{
-    max-width:26rem;
-    margin:2.5rem auto 0;
-    padding:clamp(1.6rem,4vw,2.1rem);
-    display:none;
-  }
-  .checkout.show{display:block; animation:slideIn .4s cubic-bezier(.2,.9,.25,1);}
-  .checkout-title{font-weight:800; font-size:1.15rem;}
+  /* ---------- CHECKOUT (modal step) ---------- */
+  .checkout-title{font-weight:800; font-size:1.1rem; text-align:center;}
   .checkout-row{
     display:flex;
     justify-content:space-between;
-    padding-block:0.7rem;
+    padding-block:0.65rem;
     border-bottom:1px solid var(--border);
-    font-size:0.88rem;
+    font-size:0.85rem;
   }
   .checkout-row:last-of-type{border-bottom:none;}
   .checkout-row .label{color:var(--text-faint);}
   .checkout-row .val{font-weight:700;}
   .card-visual{
-    margin-top:1.2rem;
-    padding:1.1rem 1.2rem;
+    margin-top:1rem;
+    padding:1rem 1.1rem;
     border-radius:var(--radius-md);
     background:linear-gradient(135deg,#1c1c28,#12121a);
     border:1px solid var(--border-strong);
     font-family:monospace;
-    font-size:1rem;
+    font-size:0.95rem;
     letter-spacing:0.08em;
     display:flex;
     justify-content:space-between;
@@ -679,20 +769,20 @@
   }
   .pay-btn{
     width:100%;
-    margin-top:1.3rem;
-    padding:0.95rem;
+    margin-top:1.1rem;
+    padding:0.9rem;
     border-radius:var(--radius-md);
     border:none;
     background:linear-gradient(135deg,var(--accent),var(--accent-2));
     color:#fff;
     font-weight:700;
-    font-size:1rem;
+    font-size:0.98rem;
     cursor:pointer;
     display:flex;
     align-items:center;
     justify-content:center;
     gap:0.6rem;
-    min-height:3.2rem;
+    min-height:3.1rem;
     transition:filter .2s;
   }
   .pay-btn:hover{filter:brightness(1.08);}
@@ -708,12 +798,7 @@
   .pay-btn.loading .pay-label{display:none;}
   @keyframes spin{to{transform:rotate(360deg);}}
 
-  .success-state{
-    display:none;
-    text-align:center;
-    padding-top:0.5rem;
-  }
-  .success-state.show{display:block;}
+  .success-body{text-align:center; padding-block:0.5rem;}
   .checkmark-burst{
     width:4rem;height:4rem;
     margin:0 auto 1rem;
@@ -734,13 +819,71 @@
     position:fixed;
     top:-10px;
     width:8px;height:14px;
-    z-index:200;
+    z-index:400;
     pointer-events:none;
     animation:confettiFall linear forwards;
   }
   @keyframes confettiFall{
     to{transform:translateY(110vh) rotate(540deg); opacity:0.3;}
   }
+
+  /* ---------- RATING / REFERRAL (modal step) ---------- */
+  .rating-body{text-align:center;}
+  .rating-emoji{font-size:2.6rem; line-height:1;}
+  .rating-stars{
+    display:flex;
+    justify-content:center;
+    gap:0.35rem;
+    margin-top:0.8rem;
+    font-size:1.6rem;
+  }
+  .rating-star{
+    cursor:pointer;
+    filter:grayscale(1) opacity(0.4);
+    transition:filter .15s, transform .15s;
+  }
+  .rating-star.filled{filter:none; transform:scale(1.1);}
+  .rating-title{font-weight:800; font-size:1.15rem; margin-top:0.9rem;}
+  .rating-sub{color:var(--text-dim); font-size:0.85rem; margin-top:0.3rem;}
+
+  .referral-card{
+    margin-top:1.2rem;
+    padding:1.1rem;
+    border-radius:var(--radius-lg);
+    background:linear-gradient(135deg,rgba(124,92,255,0.16),rgba(91,140,255,0.08));
+    border:1px solid var(--accent);
+    text-align:left;
+  }
+  .referral-title{font-weight:800; font-size:0.95rem;}
+  .referral-desc{color:var(--text-dim); font-size:0.78rem; margin-top:0.3rem; line-height:1.5;}
+  .referral-btn{
+    width:100%;
+    margin-top:0.9rem;
+    padding:0.8rem;
+    border-radius:var(--radius-md);
+    border:none;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:#fff;
+    font-weight:700;
+    font-size:0.88rem;
+    cursor:pointer;
+    transition:transform .15s;
+  }
+  .referral-btn:hover{transform:translateY(-2px);}
+  .referral-btn:active{transform:scale(.97);}
+
+  .rating-close-link{
+    display:block;
+    text-align:center;
+    margin-top:1rem;
+    font-size:0.75rem;
+    color:var(--text-faint);
+    background:none;
+    border:none;
+    cursor:pointer;
+    width:100%;
+  }
+  .rating-close-link:hover{color:var(--text-dim);}
 
   /* ---------- FOOTER ---------- */
   footer{
@@ -778,9 +921,12 @@
     font-size:0.85rem;
     font-weight:600;
     box-shadow:var(--shadow-soft);
-    z-index:300;
+    z-index:500;
     transition:transform .4s cubic-bezier(.2,.9,.25,1);
     white-space:nowrap;
+    max-width:90vw;
+    overflow:hidden;
+    text-overflow:ellipsis;
   }
   .toast.show{transform:translate(-50%,0);}
 
@@ -836,6 +982,11 @@
         </div>
       </div>
 
+      <div class="test-alarm-row" id="testAlarmRow">
+        <span class="test-alarm-text">⏱ Add a 1-minute test alarm<em>to test the functionality</em></span>
+        <div class="switch" id="testAlarmSwitch"><div class="switch-knob"></div></div>
+      </div>
+
       <button class="save-btn" id="saveAlarmBtn">Save Alarm</button>
       <p class="free-note">Setting alarms: FREE forever ✓</p>
     </div>
@@ -857,7 +1008,7 @@
 
       <div class="ring-buttons" id="ringButtons">
         <button class="btn-snooze" id="snoozeBtn">
-          SNOOZE 😴
+          <span class="lock-icon" id="snoozeLockIcon">🔒</span>SNOOZE 😴
           <small id="snoozePriceLabel">from $199</small>
         </button>
         <button class="btn-awake" id="awakeBtn">I'M AWAKE</button>
@@ -873,83 +1024,6 @@
   </div>
 </section>
 
-<!-- ================= PAYWALL ================= -->
-<section id="paywallSection">
-  <div class="wrap">
-    <h2 class="section-title">Unlock Snooze™</h2>
-    <p class="section-sub">Because 5 more minutes shouldn't be free.</p>
-
-    <div class="surge-tag" id="surgeTag">
-      <span class="surge-pill">⚠ surge pricing: high demand for sleep</span>
-    </div>
-
-    <div class="pricing-grid">
-      <div class="plan" data-plan="single" data-price="199">
-        <div class="plan-name">Single Snooze</div>
-        <div class="plan-price"><span id="singlePriceWas" class="was" style="display:none;"></span>$<span id="singlePrice">199</span></div>
-        <div class="plan-period">one snooze</div>
-        <div class="plan-desc">One snooze. One time. No regrets (some regrets).</div>
-        <div class="plan-cta">Select</div>
-      </div>
-
-      <div class="plan featured" data-plan="annual" data-price="499">
-        <div class="plan-badge badge-popular">MOST POPULAR · SAVE 96%</div>
-        <div class="plan-name">Snooze Annual</div>
-        <div class="plan-price">$499</div>
-        <div class="plan-period">per year</div>
-        <div class="plan-desc">Unlimited snoozes. Sleep like royalty. Cancel anytime*.</div>
-        <div class="plan-cta">Select</div>
-      </div>
-
-      <div class="plan" data-plan="lifetime" data-price="9999">
-        <div class="plan-badge badge-value">BEST VALUE</div>
-        <div class="plan-name">Snooze Lifetime</div>
-        <div class="plan-price">$9,999</div>
-        <div class="plan-period">one-time</div>
-        <div class="plan-desc">For generational sleepers. Pass it down to your kids.</div>
-        <div class="plan-cta">Select</div>
-      </div>
-    </div>
-
-    <div class="trust-row">
-      <span class="trust-item">🔒 Secure checkout</span>
-      <span class="trust-item">4.9★ (2M sleepy reviews)</span>
-      <span class="trust-item">💤 24/7 snooze support</span>
-    </div>
-
-    <blockquote class="testimonial">
-      "I've spent my rent money on snoozes. Worth it."
-      <cite>— Verified Sleeper</cite>
-    </blockquote>
-
-    <button class="dismiss-link" id="dismissBtn">no thanks, I'll wake up</button>
-  </div>
-</section>
-
-<!-- ================= CHECKOUT ================= -->
-<section id="checkoutSection">
-  <div class="wrap">
-    <div class="card checkout" id="checkoutCard">
-      <div id="checkoutForm">
-        <div class="checkout-title">Order Summary</div>
-        <div class="checkout-row"><span class="label">Plan</span><span class="val" id="ckPlan">Single Snooze</span></div>
-        <div class="checkout-row"><span class="label">Price</span><span class="val" id="ckPrice">$199</span></div>
-        <div class="checkout-row"><span class="label">Sleep tax</span><span class="val">$0.00</span></div>
-        <div class="card-visual"><span>•••• •••• •••• 4242</span><span>VISA</span></div>
-        <button class="pay-btn" id="payBtn">
-          <span class="spinner"></span>
-          <span class="pay-label" id="payLabel">Pay $199</span>
-        </button>
-      </div>
-      <div class="success-state" id="successState">
-        <div class="checkmark-burst">✓</div>
-        <div class="success-title">Payment successful 🎉</div>
-        <div class="success-sub">Enjoy your 5 minutes.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <footer>
   <div class="wrap">
     <div>SnoozePro™ — Sleep responsibly.</div>
@@ -959,6 +1033,109 @@
     <div class="studio">Another satisfied product by [Studio Name]</div>
   </div>
 </footer>
+
+<!-- ================= MODAL (pricing → checkout → success → rating) ================= -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-sheet" id="modalSheet">
+    <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+
+    <!-- STEP 1: PRICING -->
+    <div class="modal-step" id="stepPricing">
+      <h2 class="modal-title">Unlock Snooze™</h2>
+      <p class="modal-sub">Because 5 more minutes shouldn't be free.</p>
+      <div class="surge-tag" id="surgeTag"><span class="surge-pill">⚠ surge pricing: high demand for sleep</span></div>
+
+      <div class="plan-carousel">
+        <div class="plan-track" id="planTrack">
+          <div class="plan" data-plan="single" data-price="199">
+            <div class="plan-name">Single Snooze</div>
+            <div class="plan-price"><span id="singlePriceWas" class="was" style="display:none;"></span>$<span id="singlePrice">199</span></div>
+            <div class="plan-period">one snooze</div>
+            <div class="plan-desc">One snooze. One time. No regrets (some regrets).</div>
+            <div class="plan-cta">Select</div>
+          </div>
+
+          <div class="plan featured" data-plan="annual" data-price="499">
+            <div class="plan-badge badge-popular">MOST POPULAR · SAVE 96%</div>
+            <div class="plan-name">Snooze Annual</div>
+            <div class="plan-price">$499</div>
+            <div class="plan-period">per year</div>
+            <div class="plan-desc">Unlimited snoozes. Sleep like royalty. Cancel anytime*.</div>
+            <div class="plan-cta">Select</div>
+          </div>
+
+          <div class="plan" data-plan="lifetime" data-price="9999">
+            <div class="plan-badge badge-value">BEST VALUE</div>
+            <div class="plan-name">Snooze Lifetime</div>
+            <div class="plan-price">$9,999</div>
+            <div class="plan-period">one-time</div>
+            <div class="plan-desc">For generational sleepers. Pass it down to your kids.</div>
+            <div class="plan-cta">Select</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="carousel-dots" id="carouselDots">
+        <span class="dot-ind active" data-i="0"></span>
+        <span class="dot-ind" data-i="1"></span>
+        <span class="dot-ind" data-i="2"></span>
+      </div>
+
+      <div class="trust-row">
+        <span class="trust-item">🔒 Secure checkout</span>
+        <span class="trust-item">4.9★ (2M sleepy reviews)</span>
+        <span class="trust-item">💤 "Worth it." — Verified Sleeper</span>
+      </div>
+
+      <button class="dismiss-link" id="dismissBtn">no thanks, I'll wake up</button>
+    </div>
+
+    <!-- STEP 2: CHECKOUT -->
+    <div class="modal-step" id="stepCheckout" style="display:none;">
+      <div class="checkout-title">Order Summary</div>
+      <div class="checkout-row"><span class="label">Plan</span><span class="val" id="ckPlan">Single Snooze</span></div>
+      <div class="checkout-row"><span class="label">Price</span><span class="val" id="ckPrice">$199</span></div>
+      <div class="checkout-row"><span class="label">Sleep tax</span><span class="val">$0.00</span></div>
+      <div class="card-visual"><span>•••• •••• •••• 4242</span><span>VISA</span></div>
+      <button class="pay-btn" id="payBtn">
+        <span class="spinner"></span>
+        <span class="pay-label" id="payLabel">Pay $199</span>
+      </button>
+    </div>
+
+    <!-- STEP 3: SUCCESS -->
+    <div class="modal-step" id="stepSuccess" style="display:none;">
+      <div class="success-body">
+        <div class="checkmark-burst">✓</div>
+        <div class="success-title">Payment successful 🎉</div>
+        <div class="success-sub">Enjoy your 5 minutes.</div>
+      </div>
+    </div>
+
+    <!-- STEP 4: RATING + REFERRAL -->
+    <div class="modal-step" id="stepRating" style="display:none;">
+      <div class="rating-body">
+        <div class="rating-emoji">😍</div>
+        <div class="rating-title">Loving SnoozePro™?</div>
+        <div class="rating-sub">Tell the world (and us).</div>
+        <div class="rating-stars" id="ratingStars">
+          <span class="rating-star" data-v="1">★</span>
+          <span class="rating-star" data-v="2">★</span>
+          <span class="rating-star" data-v="3">★</span>
+          <span class="rating-star" data-v="4">★</span>
+          <span class="rating-star" data-v="5">★</span>
+        </div>
+
+        <div class="referral-card">
+          <div class="referral-title">💸 Refer & Earn</div>
+          <div class="referral-desc">Invite a friend who also can't wake up. Earn up to <strong>50% of every successful transaction</strong> they make. Forever. Seriously.</div>
+          <button class="referral-btn" id="referralBtn">Get my referral link</button>
+        </div>
+      </div>
+      <button class="rating-close-link" id="ratingCloseBtn">Maybe later</button>
+    </div>
+  </div>
+</div>
 
 <div class="toast" id="toast"></div>
 
@@ -1069,14 +1246,36 @@
   amBtn.addEventListener('click', ()=>{ state.ampm='AM'; amBtn.classList.add('active'); pmBtn.classList.remove('active'); });
   pmBtn.addEventListener('click', ()=>{ state.ampm='PM'; pmBtn.classList.add('active'); amBtn.classList.remove('active'); });
 
+  /* ---------- TEST ALARM TOGGLE (1-minute real-time test) ---------- */
+  const testAlarmSwitch = document.getElementById('testAlarmSwitch');
+  let testAlarmOn = false;
+  testAlarmSwitch.addEventListener('click', ()=>{
+    testAlarmOn = !testAlarmOn;
+    testAlarmSwitch.classList.toggle('on', testAlarmOn);
+  });
+
   /* ---------- ALARMS LIST ---------- */
   const alarmsList = document.getElementById('alarmsList');
   const saveBtn = document.getElementById('saveAlarmBtn');
   let alarms = [];
+  let testAlarmTimer = null;
 
   saveBtn.addEventListener('click', ()=>{
     const timeStr = `${pad(state.hour)}:${pad(state.min)} ${state.ampm}`;
-    alarms.push({ time: timeStr, on: true, id: Date.now() });
+    alarms.push({ time: timeStr, on: true, id: Date.now(), label:'Everyday' });
+    lastAlarmTime = { hour: state.hour, min: state.min, ampm: state.ampm };
+    updateRingIdleDisplay();
+
+    if(testAlarmOn){
+      alarms.push({ time:'Test alarm', on:true, id: Date.now()+1, label:'Rings in 1 minute ⏱' });
+      clearTimeout(testAlarmTimer);
+      testAlarmTimer = setTimeout(()=>{
+        showToast('⏰ Test alarm firing!');
+        setRingingState();
+      }, 60000);
+      testAlarmOn = false;
+      testAlarmSwitch.classList.remove('on');
+    }
     renderAlarms();
 
     saveBtn.textContent = 'Saved ✓';
@@ -1085,9 +1284,6 @@
       saveBtn.textContent = 'Save Alarm';
       saveBtn.classList.remove('success');
     }, 1300);
-
-    lastAlarmTime = { hour: state.hour, min: state.min, ampm: state.ampm };
-    updateRingIdleDisplay();
   });
 
   function renderAlarms(){
@@ -1098,7 +1294,7 @@
       row.innerHTML = `
         <div>
           <div class="alarm-time">${a.time}</div>
-          <div class="alarm-label">Everyday</div>
+          <div class="alarm-label">${a.label || 'Everyday'}</div>
         </div>
       `;
       const sw = document.createElement('div');
@@ -1113,7 +1309,7 @@
     });
   }
 
-  /* ---------- RINGING / SNOOZE / PAYWALL FLOW ---------- */
+  /* ---------- RINGING / SNOOZE / MODAL FLOW ---------- */
   const ringCard = document.getElementById('ringCard');
   const ringEyebrow = document.getElementById('ringEyebrow');
   const ringTime = document.getElementById('ringTime');
@@ -1124,12 +1320,14 @@
   const countdownFill = document.getElementById('countdownFill');
   const idleNote = document.getElementById('idleNote');
   const snoozePriceLabel = document.getElementById('snoozePriceLabel');
+  const snoozeLockIcon = document.getElementById('snoozeLockIcon');
 
   let lastAlarmTime = { hour: 7, min: 0, ampm: 'AM' };
   let snoozeRound = 0; // escalation counter
   const priceSteps = [199, 299, 499];
   let currentSinglePrice = priceSteps[0];
   let countdownTimer = null;
+  let snoozeUnlocked = false;
 
   function currentPriceForRound(){
     return priceSteps[Math.min(snoozeRound, priceSteps.length - 1)];
@@ -1157,6 +1355,8 @@
     ringButtons.style.display = 'flex';
     countdownWrap.style.display = 'none';
     idleNote.style.display = 'none';
+    snoozeUnlocked = false;
+    snoozeLockIcon.style.display = 'inline';
     snoozePriceLabel.textContent = `from $${currentPriceForRound()}`;
     ringCard.scrollIntoView({behavior:'smooth', block:'center'});
   }
@@ -1174,11 +1374,51 @@
   });
 
   document.getElementById('snoozeBtn').addEventListener('click', ()=>{
-    document.getElementById('paywallSection').scrollIntoView({behavior:'smooth', block:'start'});
     updatePaywallPrices();
+    openModal('pricing');
   });
 
-  /* ---------- PAYWALL ---------- */
+  /* ---------- MODAL CONTROLS ---------- */
+  const modalOverlay = document.getElementById('modalOverlay');
+  const modalSheet = document.getElementById('modalSheet');
+  const modalClose = document.getElementById('modalClose');
+  const steps = ['stepPricing','stepCheckout','stepSuccess','stepRating'];
+  const stepEls = {};
+  steps.forEach(id=> stepEls[id] = document.getElementById(id));
+
+  function showStep(name){
+    const targetId = 'step' + name.charAt(0).toUpperCase() + name.slice(1);
+    steps.forEach(id=>{ stepEls[id].style.display = id === targetId ? 'block' : 'none'; });
+    modalSheet.scrollTop = 0;
+  }
+
+  function openModal(step){
+    showStep(step);
+    modalOverlay.classList.add('show');
+  }
+  function closeModal(){
+    modalOverlay.classList.remove('show');
+  }
+  modalClose.addEventListener('click', closeModal);
+  modalOverlay.addEventListener('click', (e)=>{
+    if(e.target === modalOverlay) closeModal();
+  });
+
+  /* ---------- PRICING CAROUSEL ---------- */
+  const planTrack = document.getElementById('planTrack');
+  const dots = Array.from(document.querySelectorAll('.dot-ind'));
+  planTrack.addEventListener('scroll', ()=>{
+    const idx = Math.round(planTrack.scrollLeft / planTrack.clientWidth);
+    dots.forEach((d,i)=> d.classList.toggle('active', i === idx));
+  }, {passive:true});
+  dots.forEach(d=>{
+    d.addEventListener('click', ()=>{
+      const i = parseInt(d.dataset.i,10);
+      planTrack.scrollTo({left: i * planTrack.clientWidth, behavior:'smooth'});
+    });
+  });
+
+  /* ---------- PRICING ---------- */
   const surgeTag = document.getElementById('surgeTag');
   const singlePriceEl = document.getElementById('singlePrice');
   const singlePriceWasEl = document.getElementById('singlePriceWas');
@@ -1199,15 +1439,11 @@
   }
 
   document.getElementById('dismissBtn').addEventListener('click', ()=>{
-    document.getElementById('ringingSection').scrollIntoView({behavior:'smooth', block:'center'});
+    closeModal();
     showToast('Brave choice.');
   });
 
   /* ---------- CHECKOUT ---------- */
-  const checkoutSection = document.getElementById('checkoutSection');
-  const checkoutCard = document.getElementById('checkoutCard');
-  const checkoutForm = document.getElementById('checkoutForm');
-  const successState = document.getElementById('successState');
   const ckPlan = document.getElementById('ckPlan');
   const ckPrice = document.getElementById('ckPrice');
   const payBtn = document.getElementById('payBtn');
@@ -1224,11 +1460,7 @@
       ckPlan.textContent = planNames[key];
       ckPrice.textContent = `$${price.toLocaleString()}`;
       payLabel.textContent = `Pay $${price.toLocaleString()}`;
-
-      checkoutForm.style.display = 'block';
-      successState.classList.remove('show');
-      checkoutCard.classList.add('show');
-      setTimeout(()=> checkoutSection.scrollIntoView({behavior:'smooth', block:'center'}), 120);
+      showStep('checkout');
     });
   });
 
@@ -1237,14 +1469,14 @@
     payBtn.classList.add('loading');
     setTimeout(()=>{
       payBtn.classList.remove('loading');
-      checkoutForm.style.display = 'none';
-      successState.classList.add('show');
+      showStep('success');
       burstConfetti();
 
+      snoozeUnlocked = true;
+      snoozeLockIcon.style.display = 'none';
+
       setTimeout(()=>{
-        checkoutCard.classList.remove('show');
-        document.getElementById('ringingSection').scrollIntoView({behavior:'smooth', block:'center'});
-        startSnoozingCountdown();
+        showStep('rating');
       }, 1600);
     }, 1500);
   });
@@ -1261,6 +1493,28 @@
       document.body.appendChild(piece);
       setTimeout(()=> piece.remove(), 3200);
     }
+  }
+
+  /* ---------- RATING + REFERRAL ---------- */
+  const ratingStars = Array.from(document.querySelectorAll('.rating-star'));
+  ratingStars.forEach(star=>{
+    star.addEventListener('click', ()=>{
+      const v = parseInt(star.dataset.v,10);
+      ratingStars.forEach(s=> s.classList.toggle('filled', parseInt(s.dataset.v,10) <= v));
+      showToast('Thanks for the 5 stars ⭐ (we saw nothing less)');
+    });
+  });
+  document.getElementById('referralBtn').addEventListener('click', ()=>{
+    showToast('Referral link copied: snoozepro.app/r/YOU 💸');
+  });
+  document.getElementById('ratingCloseBtn').addEventListener('click', ()=>{
+    finishCheckoutFlow();
+  });
+
+  function finishCheckoutFlow(){
+    closeModal();
+    document.getElementById('ringingSection').scrollIntoView({behavior:'smooth', block:'center'});
+    startSnoozingCountdown();
   }
 
   /* ---------- SNOOZE COUNTDOWN (10 real seconds = "5:00") ---------- */
@@ -1314,14 +1568,17 @@
 
   function resetDemo(){
     clearInterval(countdownTimer);
+    clearTimeout(testAlarmTimer);
     alarms = [];
     renderAlarms();
     snoozeRound = 0;
     currentSinglePrice = priceSteps[0];
     updatePaywallPrices();
-    checkoutCard.classList.remove('show');
-    checkoutForm.style.display = 'block';
-    successState.classList.remove('show');
+    closeModal();
+    showStep('pricing');
+    ratingStars.forEach(s=> s.classList.remove('filled'));
+    testAlarmOn = false;
+    testAlarmSwitch.classList.remove('on');
     setIdleState();
     window.scrollTo({top:0, behavior:'smooth'});
     showToast('Demo reset ✓');
